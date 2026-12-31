@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>¡Hola España! A1 — คอร์สภาษาสเปน 30 วัน / Curso de Español</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (100% Offline, Zero External Dependencies)
+       ========================================================================== */
+    :root {
+      --bg: #FAF7F2;
+      --card: #FFFFFF;
+      --soft: #F1ECE4;
+      --coral: #D95D39;
+      --coral-dark: #B84726;
+      --coral-light: #FDF0EC;
+      --teal: #1D4E56;
+      --teal-dark: #14383E;
+      --teal-light: #E8F1F2;
+      --mint: #2A9D8F;
+      --mint-dark: #1E786D;
+      --mint-light: #E7F6F4;
+      --amber: #E9A84C;
+      --amber-dark: #9C6214;
+      --amber-light: #FEF6E9;
+      --danger: #D64045;
+      --danger-light: #FDECEC;
+      --text: #22262E;
+      --muted: #5F6775;
+      --border: #E5DED4;
+      --shadow-sm: 0 2px 8px rgba(29, 78, 86, 0.06);
+      --shadow-md: 0 8px 24px rgba(29, 78, 86, 0.10);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 22px;
+      --font: "Noto Sans Thai", "Sarabun", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+      min-height: 100vh;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+      transition: transform 0.12s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    button:active { transform: scale(0.97); }
+    input[type="text"] { font-family: inherit; }
+
+    /* ==========================================================================
+       STICKY TOP BAR, NAME CONFIG & BILINGUAL TOGGLE
+       ========================================================================== */
+    .top-bar {
+      background: var(--teal);
+      color: #FFFFFF;
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      box-shadow: var(--shadow-md);
+    }
+
+    .top-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--coral), var(--amber));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #fff;
+      box-shadow: 0 3px 10px rgba(217, 93, 57, 0.4);
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: 1rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.72rem; opacity: 0.85; }
+
+    .dash-pills {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .dash-pill {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .name-input-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+    .name-input-wrap input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px dashed rgba(255,255,255,0.6);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.78rem;
+      width: 82px;
+      outline: none;
+      padding: 1px 2px;
+    }
+    .name-input-wrap input::placeholder { color: rgba(255,255,255,0.6); }
+
+    .lang-toggle-btn {
+      background: #FFFFFF;
+      color: var(--teal-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.18);
+      border: 2px solid var(--amber);
+    }
+    .lang-toggle-btn:hover { background: var(--amber-light); }
+
+    .timer-toggle-btn {
+      background: var(--coral);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .timer-toggle-btn:hover { background: var(--coral-dark); }
+
+    /* Sub-nav (Desktop) */
+    .sub-nav {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      display: none;
+    }
+    .sub-nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 6px 14px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sub-nav button {
+      padding: 9px 14px;
+      border-radius: 11px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sub-nav button:hover { background: var(--soft); color: var(--teal); }
+    .sub-nav button.active { background: var(--coral-light); color: var(--coral); }
+
+    /* Timer Drawer */
+    .timer-drawer {
+      background: var(--teal-dark);
+      color: #fff;
+      border-top: 1px solid rgba(255,255,255,0.12);
+      display: none;
+    }
+    .timer-drawer.open { display: block; }
+    .timer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .timer-clock {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--amber);
+      font-variant-numeric: tabular-nums;
+      min-width: 82px;
+    }
+    .timer-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .timer-presets button {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+    .timer-presets button.active-preset, .timer-presets button:hover { background: var(--coral); }
+
+    /* Mobile Bottom Nav */
+    .mobile-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 3px calc(6px + env(safe-area-inset-bottom));
+      z-index: 120;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    .mobile-nav button {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 10px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .mobile-nav button .ico { font-size: 1.15rem; line-height: 1.1; }
+    .mobile-nav button.active { color: var(--coral); background: var(--coral-light); }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 36px; }
+      .sub-nav { display: block; }
+      .mobile-nav { display: none; }
+    }
+
+    /* ==========================================================================
+       LAYOUT & SHARED COMPONENTS
+       ========================================================================== */
+    .container { max-width: 1080px; margin: 0 auto; padding: 18px 14px; }
+    .tab-section { display: none; animation: fadeIn 0.2s ease; }
+    .tab-section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .page-title { font-size: 1.28rem; font-weight: 800; color: var(--teal); margin-bottom: 4px; }
+    .page-sub { font-size: 0.88rem; color: var(--muted); margin-bottom: 16px; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .b-coral { background: var(--coral-light); color: var(--coral); }
+    .b-teal { background: var(--teal-light); color: var(--teal); }
+    .b-mint { background: var(--mint-light); color: var(--mint-dark); }
+    .b-amber { background: var(--amber-light); color: var(--amber-dark); }
+    .b-danger { background: var(--danger-light); color: var(--danger); }
+    .b-muted { background: var(--soft); color: var(--muted); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .btn-coral { background: var(--coral); color: #fff; box-shadow: 0 4px 12px rgba(217,93,57,0.24); }
+    .btn-coral:hover { background: var(--coral-dark); }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-mint { background: var(--mint); color: #fff; }
+    .btn-mint:hover { background: var(--mint-dark); }
+    .btn-soft { background: var(--soft); color: var(--text); }
+    .btn-soft:hover { background: #E4DDD3; }
+    .btn-outline { border: 1.5px solid var(--border); background: #fff; color: var(--teal); }
+    .btn-outline:hover { border-color: var(--coral); color: var(--coral); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 0.8rem; border-radius: 9px; }
+
+    .audio-btns { display: inline-flex; gap: 5px; flex-shrink: 0; }
+    .btn-aud {
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .btn-aud-1 { background: var(--coral-light); color: var(--coral); }
+    .btn-aud-1:hover { background: #F9DDD4; }
+    .btn-aud-07 { background: var(--mint-light); color: var(--mint-dark); }
+    .btn-aud-07:hover { background: #CEECE8; }
+
+    /* ==========================================================================
+       TAB 1: PLAN
+       ========================================================================== */
+    .table-wrap { overflow-x: auto; }
+    table.plan-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; min-width: 620px; }
+    .plan-table th { background: var(--teal-light); color: var(--teal); text-align: left; padding: 11px 12px; font-weight: 800; }
+    .plan-table td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    .plan-table tr.active-week { background: #FFFBF8; }
+
+    .routine-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .routine-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px;
+    }
+    .routine-item .r-time { font-size: 0.75rem; font-weight: 800; color: var(--coral); }
+    .routine-item .r-title { font-size: 0.9rem; font-weight: 800; color: var(--teal); margin: 2px 0; }
+    .routine-item p { font-size: 0.78rem; color: var(--muted); }
+
+    .pron-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .pron-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pron-card h4 { font-size: 0.92rem; color: var(--teal); }
+    .pron-card p { font-size: 0.82rem; color: var(--muted); }
+
+    /* ==========================================================================
+       TAB 2: DAILY STUDY
+       ========================================================================== */
+    .day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .day-pills::-webkit-scrollbar { display: none; }
+    .day-pill {
+      flex-shrink: 0;
+      padding: 9px 14px;
+      border-radius: 12px;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-pill.active { background: var(--coral); border-color: var(--coral); color: #fff; }
+    .day-pill.done:not(.active) { background: var(--mint-light); border-color: var(--mint); color: var(--mint-dark); }
+
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .chk-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+    .chk-box.checked { background: var(--mint-light); border-color: var(--mint); }
+    .chk-box input { width: 18px; height: 18px; accent-color: var(--mint); margin-top: 2px; flex-shrink: 0; }
+
+    .block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .block-head h3 { font-size: 1.05rem; color: var(--teal); display: flex; align-items: center; gap: 6px; }
+
+    .recycle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .recycle-chip {
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      border: 1px solid #B2E0D9;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .recycle-chip:hover { background: #CEECE8; }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .vocab-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .v-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .v-es { font-size: 1.12rem; font-weight: 800; color: var(--teal); line-height: 1.25; }
+    .v-stress { font-size: 0.75rem; color: var(--coral-dark); font-weight: 700; margin-top: 2px; }
+    .v-pron {
+      display: inline-block;
+      background: var(--mint-light);
+      color: var(--mint-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-top: 3px;
+    }
+    .v-mean { font-size: 0.88rem; font-weight: 700; color: var(--text); }
+    .v-en { font-size: 0.78rem; color: var(--muted); }
+    .v-trick {
+      background: var(--amber-light);
+      border-left: 3px solid var(--amber);
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: #6B420E;
+    }
+    .v-ex {
+      background: #fff;
+      border: 1px solid var(--border);
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grammar-box {
+      background: var(--teal-light);
+      border: 1px solid #C4DBE0;
+      border-radius: var(--r-md);
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .grammar-box h4 { color: var(--teal); font-size: 0.98rem; margin-bottom: 8px; }
+    .grammar-box ul { padding-left: 18px; font-size: 0.86rem; }
+    .grammar-box li { margin-bottom: 5px; }
+
+    .usted-box {
+      background: #F4F0FA;
+      border: 1px solid #D8CCF0;
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+    .usted-box h4 { color: #4B2E83; font-size: 0.94rem; margin-bottom: 6px; }
+
+    .mold-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+    .mold-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 14px;
+    }
+    .mold-head {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--coral);
+      margin-bottom: 4px;
+    }
+    .mold-sub { font-size: 0.8rem; color: var(--muted); margin-bottom: 10px; }
+    .mold-ex-btn {
+      width: 100%;
+      text-align: left;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+    }
+    .mold-ex-btn:hover { border-color: var(--coral); background: var(--coral-light); }
+
+    .dialogue-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .dial-line {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .dial-speaker { font-size: 0.74rem; font-weight: 800; color: var(--coral); text-transform: uppercase; }
+    .dial-es { font-size: 0.98rem; font-weight: 700; color: var(--teal); }
+    .dial-th { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+    .hide-th .dial-th { display: none; }
+
+    .husband-toggle {
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      background: var(--coral-light);
+      border: 1.5px solid #F0C2B5;
+      border-radius: 11px;
+      color: var(--coral-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .husband-body {
+      display: none;
+      background: #FFF9F7;
+      border: 1px solid #F0C2B5;
+      border-top: none;
+      border-radius: 0 0 11px 11px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      color: var(--text);
+    }
+    .husband-body.open { display: block; }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      margin-bottom: 7px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--coral); background: var(--coral-light); }
+    .opt-btn.selected { border-color: var(--teal); background: var(--teal-light); color: var(--teal); }
+    .opt-btn.correct { border-color: var(--mint); background: var(--mint-light); color: var(--mint-dark); }
+    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-light); color: var(--danger); }
+
+    /* ==========================================================================
+       TAB 3: FLASHCARDS REAL SRS (ES->TH, TH->ES, CLOZE)
+       ========================================================================== */
+    .fc-filter-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .fc-filters { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .fc-filter-lbl { font-size: 0.76rem; font-weight: 800; color: var(--muted); min-width: 68px; }
+
+    .fc-stage { perspective: 1000px; max-width: 580px; margin: 0 auto 16px; }
+    .fc-card {
+      width: 100%;
+      min-height: 325px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      cursor: pointer;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 26px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .fc-back {
+      transform: rotateY(180deg);
+      border-color: var(--mint);
+      background: linear-gradient(to bottom, #FFFFFF, #F2FBF9);
+    }
+    .fc-top-l { position: absolute; top: 14px; left: 16px; font-size: 0.74rem; font-weight: 700; color: var(--muted); }
+    .fc-top-r { position: absolute; top: 14px; right: 16px; display: flex; gap: 5px; }
+    .fc-big { font-size: 1.5rem; font-weight: 800; color: var(--teal); margin-bottom: 6px; }
+    .fc-emoji { font-size: 2.2rem; margin-bottom: 6px; }
+    .fc-sub { font-size: 0.92rem; color: var(--muted); margin-bottom: 10px; }
+    .fc-hint-box {
+      margin-top: 8px;
+      padding: 6px 12px;
+      background: var(--amber-light);
+      color: var(--amber-dark);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      display: none;
+    }
+    .fc-hint-box.show { display: block; }
+    .srs-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      max-width: 580px;
+      margin: 0 auto 14px;
+    }
+    .srs-btn-again { background: var(--danger-light); color: var(--danger); border: 1px solid #F4BCBE; }
+    .srs-btn-hard { background: var(--amber-light); color: var(--amber-dark); border: 1px solid #F3CFA6; }
+    .srs-btn-good { background: var(--teal-light); color: var(--teal); border: 1px solid #B8D4D9; }
+    .srs-btn-easy { background: var(--mint-light); color: var(--mint-dark); border: 1px solid #B2E0D9; }
+
+    /* ==========================================================================
+       TAB 4: EXAM & MEDIARECORDER
+       ========================================================================== */
+    .rec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-sm);
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .rec-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #fff;
+      display: inline-block;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    /* ==========================================================================
+       TAB 5: 10-MINUTE ROUTINE & POST-IT CHECKLIST
+       ========================================================================== */
+    .postit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .postit-card {
+      background: #FFF9C4;
+      border: 1px solid #F0DF7C;
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+    }
+    .postit-card.done { background: var(--mint-light); border-color: var(--mint); }
+    .postit-card input { width: 18px; height: 18px; accent-color: var(--mint); margin-top: 3px; flex-shrink: 0; }
+
+    /* ==========================================================================
+       TOAST & MODAL
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(18px);
+      background: var(--teal-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 300;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      max-width: 90vw;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 56, 62, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 400;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--r-md);
+      padding: 22px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY TOP BAR ==================== -->
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand">
+        <div class="brand-logo">¡ES!</div>
+        <div>
+          <h1>¡Hola España! A1</h1>
+          <p id="brand-sub"></p>
+        </div>
+      </div>
+
+      <div class="dash-pills">
+        <div class="name-input-wrap" title="Student Name / ชื่อผู้เรียน">
+          <span>👤</span>
+          <input type="text" id="student-name-input" maxlength="24" onchange="updateStudentName(this.value)">
+        </div>
+        <div class="dash-pill">📅 <span id="lbl-w1"></span>: <span id="top-week-pct">0%</span></div>
+        <div class="dash-pill">🔥 <span id="lbl-due"></span>: <span id="top-due-count">0</span></div>
+        <button class="timer-toggle-btn" onclick="toggleTimerDrawer()">⏱️ <span id="top-timer-mini"></span></button>
+        <button class="lang-toggle-btn" id="lang-toggle-btn" onclick="toggleLang()"></button>
+      </div>
+    </div>
+
+    <!-- Collapsible Study Block Timer -->
+    <div id="timer-drawer" class="timer-drawer">
+      <div class="timer-inner">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div>
+            <div style="font-size:0.72rem; opacity:0.85;" id="timer-label"></div>
+            <div class="timer-clock" id="timer-clock">30:00</div>
+          </div>
+          <button class="btn btn-coral btn-sm" id="timer-play-btn" onclick="toggleTimer()"></button>
+          <button class="btn btn-soft btn-sm" style="color:var(--teal);" id="timer-reset-btn" onclick="resetTimer()"></button>
+        </div>
+        <div class="timer-presets" id="timer-presets"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Navigation -->
+  <nav class="sub-nav" id="desktop-nav"></nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="container">
+    <section id="tab-plan" class="tab-section active"></section>
+    <section id="tab-daily" class="tab-section"></section>
+    <section id="tab-flashcards" class="tab-section"></section>
+    <section id="tab-book" class="tab-section"></section>
+    <section id="tab-workbook" class="tab-section"></section>
+    <section id="tab-teacher" class="tab-section"></section>
+    <section id="tab-exam" class="tab-section"></section>
+    <section id="tab-routine" class="tab-section"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="app-footer" style="text-align:center; padding:18px 16px; font-size:0.78rem; color:var(--muted); border-top:1px solid var(--border); max-width:1080px; margin:20px auto 0;"></footer>
+
+  <!-- Mobile Bottom Nav -->
+  <nav class="mobile-nav" id="mobile-nav"></nav>
+
+  <!-- Toast & Reset Modal -->
+  <div id="toast" class="toast"></div>
+  <div id="reset-modal" class="modal-bg">
+    <div class="modal-card" id="reset-modal-card"></div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    /* ==========================================================================
+       1. CONFIGURABLE STUDENT NAME & HELPERS
+       ========================================================================== */
+    const DEFAULT_STUDENT_NAME = "Nareerat";
+    const STORE_KEY = "espanol_a1_v2_state";
+
+    const L = (th, es) => state.lang === "es" ? es : th;
+    const fmtName = (str) => String(str || "").replace(/\{NAME\}/g, state.studentName || DEFAULT_STUDENT_NAME);
+    const escAttr = (str) => fmtName(str).replace(/'/g, "\\'");
+
+    function todayISO() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function addDaysISO(days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    /* ==========================================================================
+       2. VOCABULARY DATA (60 CORE ITEMS: 10 NEW/DAY FOR DAYS 1–6)
+          Audited Katakana + Thai pronunciation + stressed syllable (stress)
+       ========================================================================== */
+    const VOCAB = [
+      // --- DAY 1 (1-10): Saludos y cortesía de España ---
+      {id:1,d:1,em:"👋",es:"Hola, buenas",stress:"O-la, BUE-nas",pr:"オラ・ブエナス / โอลา บูเอนาส",th:"สวัสดีค่ะ (แบบคนสเปนใช้จริง)",en:"Hello, hi there",
+       tr_th:"ตัว H เงียบ! ใช้ได้ทุกเวลาตอนเดินเข้าร้านหรือเจอเพื่อนบ้าน",
+       tr_es:"H muda. Muy natural en España al entrar en tiendas o saludar vecinos.",ex:"Hola, buenas, ¿qué tal?"},
+      {id:2,d:1,em:"🌅",es:"Buenos días",stress:"BUE-nos DÍ-as",pr:"ブエノス・ディアス / บูเอโนส ดิอัส",th:"สวัสดีตอนเช้า",en:"Good morning",
+       tr_th:"ในสเปนใช้ได้ถึงประมาณบ่าย 2 โมง (ก่อนกินข้าวเที่ยง)",
+       tr_es:"En España se usa hasta las 14:00 aprox.",ex:"Buenos días, ¿cómo estás?"},
+      {id:3,d:1,em:"☀️",es:"Buenas tardes",stress:"BUE-nas TAR-des",pr:"ブエナス・タルデス / บูเอนาส ตาร์เดส",th:"สวัสดีตอนบ่าย",en:"Good afternoon",
+       tr_th:"ลงท้าย -as เพราะ tarde เป็นเพศหญิง อย่าลืมเสียง S เบาๆ",
+       tr_es:"Termina en -as porque 'tarde' es femenino.",ex:"Buenas tardes a todos."},
+      {id:4,d:1,em:"🌙",es:"Buenas noches",stress:"BUE-nas NO-ches",pr:"ブエナス・ノチェス / บูเอนาส โนเชส",th:"สวัสดีตอนค่ำ / ราตรีสวัสดิ์",en:"Good evening / night",
+       tr_th:"ใช้ได้ทั้งตอนเจอกันตอนค่ำและก่อนเข้านอน",
+       tr_es:"Sirve para saludar de noche y al despedirse para dormir.",ex:"Buenas noches, hasta luego."},
+      {id:5,d:1,em:"🙏",es:"Gracias",stress:"GRA-cias",pr:"グラシアス / กราเซียส",th:"ขอบคุณ",en:"Thank you",
+       tr_th:"คล้ายคำอังกฤษ 'grace' ถ้าขอบคุณมากพูด Muchas gracias",
+       tr_es:"Recuerda al inglés 'grace'. Para dar más énfasis: «Muchas gracias».",ex:"Muchas gracias por todo."},
+      {id:6,d:1,em:"✨",es:"Por favor",stress:"por fa-VOR",pr:"ポル・ファボル / ปอร์ ฟาบอร์",th:"กรุณา / ได้โปรด",en:"Please",
+       tr_th:"นึกถึงคำว่า 'favor' พูดต่อท้ายคำขอเสมอจะดูสุภาพมาก",
+       tr_es:"Recuerda a 'favor'. Úsalo siempre al pedir algo.",ex:"Agua, por favor."},
+      {id:7,d:1,em:"🙋‍♀️",es:"Perdona",stress:"per-DO-na",pr:"ペルドナ / เปร์โดนา",th:"ขอโทษนะคะ / ขอถามหน่อยค่ะ",en:"Excuse me / Sorry",
+       tr_th:"ใช้บ่อยมากในสเปนเวลาเรียกพนักงานหรือเดินชน (คล้าย pardon)",
+       tr_es:"Muy natural en España para llamar la atención o pedir paso.",ex:"Perdona, ¿dónde está el baño?"},
+      {id:8,d:1,em:"😊",es:"De nada",stress:"de NA-da",pr:"デ・ナダ / เด นาดา",th:"ไม่เป็นไร / ด้วยความยินดี",en:"You're welcome",
+       tr_th:"แปลตรงตัวว่า 'ของไม่มีอะไร' (どういたしまして)",
+       tr_es:"Respuesta estándar tras 'gracias' (どういたしまして).",ex:"—Gracias. —De nada."},
+      {id:9,d:1,em:"😌",es:"No pasa nada",stress:"no PA-sa NA-da",pr:"ノ・パサ・ナダ / โน ปาซา นาดา",th:"ไม่เป็นไรเลย / ไม่มีปัญหา",en:"No problem / It's okay",
+       tr_th:"คำติดปากคนสเปน! ใช้เวลาคนอื่นขอโทษเราหรือทำผิดเล็กน้อย",
+       tr_es:"Expresión imprescindible en España para quitar importancia.",ex:"—Perdona. —No pasa nada."},
+      {id:10,d:1,em:"👌",es:"Vale",stress:"BA-le",pr:"バレ / บาเล",th:"โอเค / ตกลง",en:"Okay / Got it",
+       tr_th:"V ออกเสียงเป็น บ (บาเล) คนสเปนพูดคำนี้ทั้งวันแทน OK!",
+       tr_es:"La V suena como B suave. La palabra más usada en España para 'OK'.",ex:"Vale, gracias."},
+
+      // --- DAY 2 (11-20): Presentarse y familia ---
+      {id:11,d:2,em:"🪪",es:"Me llamo {NAME}",stress:"me YA-mo",pr:"メ・ヤモ / เม ยาโม",th:"ฉันชื่อ {NAME}",en:"My name is {NAME}",
+       tr_th:"LL ออกเสียงเหมือน 'ย' แปลตรงตัวว่า ฉันเรียกตัวเองว่า...",
+       tr_es:"LL suena como 'Y'. Literalmente 'me llamo a mí misma'.",ex:"Hola, me llamo {NAME}."},
+      {id:12,d:2,em:"🤝",es:"Encantada",stress:"en-can-TA-da",pr:"エンカンタダ / เอนกันตาดา",th:"ยินดีที่ได้รู้จัก (ผู้หญิงพูด)",en:"Nice to meet you (f)",
+       tr_th:"คำหลักที่ใช้ในสเปน ลงท้าย -a เพราะเป็นผู้หญิง (อีกคำที่ใช้ได้คือ Mucho gusto)",
+       tr_es:"Forma principal en España (femenino en -a). Secundaria: Mucho gusto.",ex:"Me llamo {NAME}, encantada."},
+      {id:13,d:2,em:"🇹🇭",es:"Soy de Tailandia",stress:"SOY de tai-LAN-dia",pr:"ソイ・デ・タイランディア / ซอย เด ไทลันเดีย",th:"ฉันมาจากประเทศไทย",en:"I am from Thailand",
+       tr_th:"นึกถึงคำไทย 'ซอย' → Soy de = ฉันมาจากซอย/ประเทศนี้",
+       tr_es:"Truco Thai: 'Soi' (ซอย = calle) -> 'Soy de' = vengo de...",ex:"Hola, soy de Tailandia."},
+      {id:14,d:2,em:"🇪🇸",es:"Vivo en España",stress:"BI-bo en es-PA-ña",pr:"ビボ・エン・エスパーニャ / บิโบ เอน เอสปันยา",th:"ฉันอาศัยอยู่ที่สเปน",en:"I live in Spain",
+       tr_th:"V ออกเสียง บ (บิโบ) • ñ อ่านว่า นย เหมือน ニャ ของญี่ปุ่น",
+       tr_es:"La V suena B suave; ñ suena como 'nya' (ニャ).",ex:"Vivo en España con mi marido."},
+      {id:15,d:2,em:"❓",es:"¿Cómo te llamas?",stress:"CO-mo te YA-mas",pr:"コモ・テ・ヤマス / โกโม เต ยามาส",th:"คุณชื่ออะไร?",en:"What is your name?",
+       tr_th:"ใช้ถามชื่อแบบเป็นกันเอง (tú)",
+       tr_es:"Forma cercana (tú) para preguntar el nombre.",ex:"Hola, ¿cómo te llamas?"},
+      {id:16,d:2,em:"💬",es:"¿Cómo estás?",stress:"CO-mo es-TÁS",pr:"コモ・エスタス / โกโม เอสตัส",th:"คุณสบายดีไหม?",en:"How are you?",
+       tr_th:"cómo = อย่างไร • estás = คุณเป็นอยู่",
+       tr_es:"Pregunta básica por el estado de ánimo.",ex:"Hola, buenas, ¿cómo estás?"},
+      {id:17,d:2,em:"😄",es:"Muy bien, ¿y tú?",stress:"muy BIEN, y TÚ",pr:"ムイ・ビエン、イ・トゥ / มุย เบียน อิ ตู",th:"สบายดีมาก แล้วคุณล่ะ?",en:"Very well, and you?",
+       tr_th:"muy = มาก • bien = ดี • y = และ",
+       tr_es:"Respuesta natural devolviendo la pregunta.",ex:"Muy bien, gracias, ¿y tú?"},
+      {id:18,d:2,em:"💑",es:"Mi marido",stress:"mi ma-RI-do",pr:"ミ・マリド / มิ มาริโด",th:"สามีของฉัน",en:"My husband",
+       tr_th:"คล้ายคำอังกฤษ 'married' ใช้ R อ่อนเหมือน り (ริ) ของญี่ปุ่น",
+       tr_es:"Recuerda a 'married'. La R suave es igual a la 'ri' (り) japonesa.",ex:"Este es mi marido."},
+      {id:19,d:2,em:"👩",es:"Mi madre",stress:"mi MA-dre",pr:"ミ・マドレ / มิ มาเดร",th:"แม่ของฉัน",en:"My mother",
+       tr_th:"M = Mom (Madre) • R อ่อนเหมือน れ (เระ) ของญี่ปุ่น",
+       tr_es:"M = Mom -> Madre.",ex:"Mi madre vive en Tailandia."},
+      {id:20,d:2,em:"👨",es:"Mi padre",stress:"mi PA-dre",pr:"ミ・パドレ / มิ ปาเดร",th:"พ่อของฉัน",en:"My father",
+       tr_th:"P = Papa (Padre)",
+       tr_es:"P = Papa -> Padre.",ex:"Este es mi padre."},
+
+      // --- DAY 3 (21-30): Frases de rescate y cortesía diaria ---
+      {id:21,d:3,em:"🤔",es:"No entiendo",stress:"no en-TIEN-do",pr:"ノ・エンティエンド / โน เอนเตียนโด",th:"ฉันไม่เข้าใจ",en:"I don't understand",
+       tr_th:"ประโยคช่วยชีวิต! (わかりません) ยิ้มแล้วส่ายหน้าเบาๆ ตอนพูด",
+       tr_es:"Frase salvavidas (わかりません). Acompañar con gesto amable.",ex:"Perdona, no entiendo."},
+      {id:22,d:3,em:"🐢",es:"Más despacio, por favor",stress:"más des-PA-cio",pr:"マス・デスパシオ / มาส เดสปาซิโอ",th:"ช้าลงหน่อย กรุณา",en:"More slowly, please",
+       tr_th:"จำเพลง 'Despacito' ได้ไหม? despacio = ช้าๆ!",
+       tr_es:"Asociación inmediata con la canción 'Despacito'.",ex:"No entiendo. Más despacio, por favor."},
+      {id:23,d:3,em:"🔁",es:"¿Puedes repetir?",stress:"PUE-des re-pe-TIR",pr:"プエデス・レペティル / ปูเอเดส เรเปตีร์",th:"พูดอีกครั้งได้ไหม?",en:"Can you repeat?",
+       tr_th:"repetir คล้ายคำอังกฤษ 'repeat' เน้นเสียงท้ายคำ (เร-เป-ตีร์)",
+       tr_es:"Cognado de 'repeat'. Acento fuerte al final: re-pe-TIR.",ex:"Perdona, ¿puedes repetir, por favor?"},
+      {id:24,d:3,em:"🗣️",es:"Hablo un poco de español",stress:"A-blo un PO-co de es-pa-ÑOL",pr:"アブロ・ウン・ポコ / อาบโล อุน โปโก เด เอสปันโยล",th:"ฉันพูดภาษาสเปนได้นิดหน่อย",en:"I speak a little Spanish",
+       tr_th:"H เงียบ! อ่านว่า 'อาบโล' (ไม่ใช่อาโบล) • un poco = นิดหน่อย (ちょっと)",
+       tr_es:"H muda ('อาบโล'). Cuidado con la L final de 'español'.",ex:"Perdona, hablo un poco de español."},
+      {id:25,d:3,em:"👉",es:"¿Qué es esto?",stress:"QUÉ es ES-to",pr:"ケ・エス・エスト / เก เอส เอสโต",th:"นี่คืออะไร?",en:"What is this?",
+       tr_th:"ใช้ชี้ถามของในร้านอาหารหรือซูเปอร์ (これは何ですか)",
+       tr_es:"Para señalar comidas u objetos (これは何ですか).",ex:"Perdona, ¿qué es esto?"},
+      {id:26,d:3,em:"✅",es:"Sí",stress:"SÍ",pr:"シ / ซี",th:"ใช่",en:"Yes",
+       tr_th:"คำสั้นๆ มีขีดบนตัว i",
+       tr_es:"Afirmación básica (lleva tilde).",ex:"Sí, por favor."},
+      {id:27,d:3,em:"❌",es:"No",stress:"NO",pr:"ノ / โน",th:"ไม่",en:"No",
+       tr_th:"วางไว้หน้ากริยาเพื่อทำเป็นประโยคปฏิเสธ (No entiendo)",
+       tr_es:"Negación básica (va delante del verbo).",ex:"No, gracias."},
+      {id:28,d:3,em:"🤲",es:"Aquí tienes",stress:"a-QUÍ TIE-nes",pr:"アキ・ティエネス / อากี เตียเนส",th:"นี่ค่ะ / เอาไปได้เลยค่ะ",en:"Here you go",
+       tr_th:"ใช้ตอนยื่นเงิน ยื่นของ หรือยื่นเอกสารให้คนอื่น",
+       tr_es:"Muy usada al entregar dinero, una llave o un café.",ex:"Aquí tienes, muchas gracias."},
+      {id:29,d:3,em:"👋",es:"Hasta luego",stress:"AS-ta LUE-go",pr:"アスタ・ルエゴ / อาสตา ลูเอโก",th:"แล้วเจอกันใหม่",en:"See you later",
+       tr_th:"H เงียบ! คนสเปนใช้บ่อยกว่า Adiós เวลาออกจากร้าน",
+       tr_es:"H muda. La despedida más común en el día a día.",ex:"Vale, gracias. ¡Hasta luego!"},
+      {id:30,d:3,em:"🚪",es:"Adiós",stress:"a-DIÓS",pr:"アディオス / อาดิโอส",th:"ลาก่อน",en:"Goodbye",
+       tr_th:"เน้นเสียงพยางค์หลัง (อา-ดิ๊-โอส)",
+       tr_es:"Acento fuerte en la última sílaba.",ex:"Buenas tardes, adiós."},
+
+      // --- DAY 4 (31-40): Números 1-20, euros y precios ---
+      {id:31,d:4,em:"🔢",es:"Uno, dos, tres",stress:"U-no, DOS, TRES",pr:"ウノ・ドス・トレス / อูโน โดส เตรส",th:"1, 2, 3",en:"1, 2, 3",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Tengo tres euros."},
+{id:32,d:4,em:"🔢",es:"Cuatro, cinco, seis",stress:"CUA-tro, CIN-co, SEIS",pr:"クアトロ・シンコ・セイス / กวาโตร ซิงโก เซย์ส",th:"4, 5, 6",en:"4, 5, 6",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Cuesta cinco euros."},
+{id:33,d:4,em:"🔢",es:"Siete, ocho, nueve",stress:"SIE-te, O-cho, NUE-ve",pr:"シエテ・オチョ・ヌエベ / เซียเต โอโช นูเอเบ",th:"7, 8, 9",en:"7, 8, 9",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Son ocho euros."},
+{id:34,d:4,em:"🔢",es:"Diez, once, doce",stress:"DIEZ, ON-ce, DO-ce",pr:"ディエス・オンセ・ドセ / ดิเอซ ออนเซ โดเซ",th:"10, 11, 12",en:"10, 11, 12",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Son diez euros."},
+{id:61,d:4,em:"🔢",es:"Trece, catorce, quince",stress:"TRE-ce, ca-TOR-ce, QUIN-ce",pr:"トレセ・カトルセ・キンセ / เตรเซ กาตอร์เซ กินเซ",th:"13, 14, 15",en:"13, 14, 15",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Son catorce euros."},
+{id:62,d:4,em:"🔢",es:"Dieciséis, diecisiete, dieciocho",stress:"die-ci-SÉIS, die-ci-SIE-te, die-ci-O-cho",pr:"ディエシセイス・ディエシシエテ・ディエシオチョ / ดิเอซิเซย์ส ดิเอซิเซียเต ดิเอซิโอโช",th:"16, 17, 18",en:"16, 17, 18",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Son dieciséis euros."},
+{id:63,d:4,em:"🔢",es:"Diecinueve, veinte",stress:"die-ci-NUE-ve, VEIN-te",pr:"ディエシヌエベ・ベインテ / ดิเอซินูเอเบ เบย์นเต",th:"19, 20",en:"19, 20",tr_th:"เรียนทีละ 3 ตัวเลข พูดเป็นจังหวะดังๆ",tr_es:"Solo 3 números por tarjeta: dilos en voz alta con ritmo.",ex:"Aquí tienes veinte euros."},
+{id:35,d:4,em:"💶",es:"euros",stress:"EU-ros",pr:"エウロス / เอวโรส",th:"ยูโร (สกุลเงินสเปน)",en:"euros",
+       tr_th:"อ่านว่า 'เอวโรส' (ไม่ใช่อูโร) ใช้ทุกวันตอนจ่ายเงิน",
+       tr_es:"Pronunciación: EU-ros (エウロス / เอวโรส).",ex:"Son tres euros, por favor."},
+      {id:36,d:4,em:"🎂",es:"Tengo ... años",stress:"TEN-go ... A-ños",pr:"テンゴ...アニョス / เตงโก...อันยอส",th:"ฉันอายุ ... ปี",en:"I am ... years old",
+       tr_th:"สเปนใช้ 'ฉันมี' ปี (Tengo) ไม่ใช่ 'ฉันเป็น' • อย่าลืม ñ!",
+       tr_es:"La edad se 'tiene' (verbo tener), no se 'es'.",ex:"Tengo veinte años."},
+      {id:38,d:4,em:"🏷️",es:"¿Cuánto cuesta?",stress:"CUÁN-to CUES-ta",pr:"クアント・クエスタ / กวนโต กเวสตา",th:"ราคาเท่าไหร่คะ?",en:"How much does it cost?",
+       tr_th:"cuesta คล้ายคำอังกฤษ 'cost' (ราคา)",
+       tr_es:"Asociación directa con el inglés 'cost'.",ex:"Perdona, ¿cuánto cuesta esto?"},
+      {id:39,d:4,em:"🙋‍♀️",es:"Quiero...",stress:"QUIE-ro",pr:"キエロ / เกียโร",th:"ฉันอยากได้ / ขอ...",en:"I want...",
+       tr_th:"ใช้สั่งของในร้านหรือบาร์ คู่กับ por favor เสมอ",
+       tr_es:"Verbo clave para pedir en bares y tiendas.",ex:"Quiero agua, por favor."},
+      // --- DAY 5 (41-50): Bar, café y comidas en España ---
+      {id:41,d:5,em:"☕",es:"Un café con leche",stress:"un ca-FÉ con LE-che",pr:"ウン・カフェ・コン・レチェ / อุน กาเฟ กอน เลเช",th:"กาแฟใส่นม 1 แก้ว",en:"A coffee with milk",
+       tr_th:"café = กาแฟ • con = กับ • leche = นม (เมนูยอดฮิตอันดับ 1 ในสเปน)",
+       tr_es:"El pedido más típico en cualquier cafetería española.",ex:"Quiero un café con leche, por favor."},
+      {id:42,d:5,em:"🍺",es:"Una caña",stress:"U-na CA-ña",pr:"ウナ・カニャ / อูนา กันยา",th:"เบียร์สดแก้วเล็ก 1 แก้ว",en:"A small draft beer",
+       tr_th:"คำวัฒนธรรมสเปนแท้ๆ! เบียร์สดแก้วเล็กเย็นๆ (ñ = นย)",
+       tr_es:"En España una 'caña' es un vaso pequeño de cerveza de barril.",ex:"Hola, buenas, una caña, por favor."},
+      {id:43,d:5,em:"💧",es:"Agua",stress:"A-gua",pr:"アグア / อากวา",th:"น้ำเปล่า",en:"Water",
+       tr_th:"คล้ายคำอังกฤษ 'Aqua'",
+       tr_es:"Asociación directa con 'Aqua'.",ex:"Quiero agua, por favor."},
+      {id:44,d:5,em:"🧾",es:"La cuenta, por favor",stress:"la CUEN-ta, por fa-VOR",pr:"ラ・クエンタ / ลา กเวนตา ปอร์ ฟาบอร์",th:"เก็บเงินด้วยค่ะ",en:"The bill, please",
+       tr_th:"อ่านว่า 'ลา กเวนตา' (cuenta = บิล/เช็กบิล)",
+       tr_es:"Pronunciación: la CUEN-ta (กเวนตา). Imprescindible en bares.",ex:"Perdona, la cuenta, por favor."},
+      {id:45,d:5,em:"🍽️",es:"Que aproveche",stress:"que a-pro-VE-che",pr:"ケ・アプロベチェ / เก อาโปรเบเช",th:"ทานให้อร่อยนะคะ",en:"Enjoy your meal",
+       tr_th:"คนสเปนพูดคำนี้ทุกมื้อก่อนกินข้าวหรือตอนเดินผ่านโต๊ะคนกำลังกิน!",
+       tr_es:"Equivale a 'itadakimasu' / 'bon appétit'. Muy usado en familia.",ex:"¡Que aproveche! —¡Gracias!"},
+      {id:46,d:5,em:"😋",es:"¡Qué rico!",stress:"QUÉ RI-co",pr:"ケ・リコ / เก ริโก",th:"อร่อยจังเลย!",en:"How delicious!",
+       tr_th:"คำชมที่แม่สามีจะรักมาก! (ใช้ R รัวขึ้นต้นคำนิดๆ)",
+       tr_es:"El mejor halago en una comida familiar en España.",ex:"¡Mmm, qué rico! Muchas gracias."},
+      {id:47,d:5,em:"❤️",es:"Me gusta",stress:"me GUS-ta",pr:"メ・グスタ / เม กุสตา",th:"ฉันชอบ...",en:"I like...",
+       tr_th:"คล้ายคำว่า 'gusto' (ความชอบ)",
+       tr_es:"Estructura para expresar gustos (Me gusta el café).",ex:"Me gusta mucho el café con leche."},
+      {id:48,d:5,em:"🙅‍♀️",es:"No me gusta",stress:"no me GUS-ta",pr:"ノ・メ・グスタ / โน เม กุสตา",th:"ฉันไม่ชอบ...",en:"I don't like...",
+       tr_th:"แค่เติม No ไว้ข้างหน้า Me gusta",
+       tr_es:"Solo se añade 'No' delante.",ex:"No me gusta el café sin leche."},
+      {id:49,d:5,em:"🛍️",es:"Para llevar",stress:"PA-ra ye-VAR",pr:"パラ・ジェバル / ปารา เยบาร์",th:"ใส่กล่องกลับบ้าน",en:"To go / Takeaway",
+       tr_th:"LL = ย • V = บ (ปารา เยบาร์) ใช้ตอนซื้อกาแฟหรืออาหารกลับบ้าน",
+       tr_es:"Para pedir café o comida para llevar a casa.",ex:"Un café con leche para llevar, por favor."},
+      {id:50,d:5,em:"🚫",es:"Sin azúcar",stress:"sin a-ZÚ-car",pr:"シン・アスカル / ซิน อาซูการ์",th:"ไม่ใส่น้ำตาล",en:"Without sugar",
+       tr_th:"sin = ไม่มี/ไม่ใส่ • azúcar = น้ำตาล (คล้าย sugar)",
+       tr_es:"'Sin' = sin/without. Muy útil en cafeterías.",ex:"Quiero un café sin azúcar, por favor."},
+
+      // --- DAY 6 (51-60): En casa y ubicación ---
+      {id:51,d:6,em:"🆘",es:"Necesito...",stress:"ne-ce-SI-to",pr:"ネセシト / เนเซซิโต",th:"ฉันต้องการ / จำเป็นต้อง...",en:"I need...",
+       tr_th:"คล้ายคำอังกฤษ 'necessity'",
+       tr_es:"Cognado transparente de 'necessity'.",ex:"Necesito agua, por favor."},
+      {id:52,d:6,em:"📍",es:"¿Dónde está...?",stress:"DÓN-de es-TÁ",pr:"ドンデ・エスタ / ดอนเด เอสตา",th:"...อยู่ที่ไหน?",en:"Where is...?",
+       tr_th:"ใช้กริยา estar เสมอเมื่อถามสถานที่ (どこですか)",
+       tr_es:"Para ubicación siempre se usa ESTAR.",ex:"Perdona, ¿dónde está el baño?"},
+      {id:53,d:6,em:"🚻",es:"El baño",stress:"el BA-ño",pr:"エル・バニョ / เอล บันโย",th:"ห้องน้ำ",en:"The bathroom",
+       tr_th:"ñ = นย (บันโย) คำเอาตัวรอดอันดับ 1 นอกบ้าน",
+       tr_es:"Palabra de supervivencia nº 1 fuera de casa.",ex:"¿Dónde está el baño, por favor?"},
+      {id:54,d:6,em:"🔑",es:"La llave",stress:"la YA-ve",pr:"ラ・ヤベ / ลา ยาเบ",th:"กุญแจ",en:"The key",
+       tr_th:"LL = ย • V = บ → อ่านว่า ยาเบ",
+       tr_es:"Práctica perfecta de LL (y) + V (b).",ex:"¿Dónde está la llave?"},
+      {id:55,d:6,em:"🚪",es:"La puerta",stress:"la PUER-ta",pr:"ラ・プエルタ / ลา ปูเอร์ตา",th:"ประตู",en:"The door",
+       tr_th:"คล้ายคำอังกฤษ 'portal'",
+       tr_es:"Asociación con 'portal'.",ex:"La llave está en la puerta."},
+      {id:56,d:6,em:"🪑",es:"La mesa",stress:"la ME-sa",pr:"ラ・メサ / ลา เมซา",th:"โต๊ะ",en:"The table",
+       tr_th:"นึกถึงเดือน 'เมษา' นั่งกินข้าวที่โต๊ะ",
+       tr_es:"Truco Thai: suena como เมษา (abril).",ex:"El café está en la mesa."},
+      {id:57,d:6,em:"🧊",es:"La nevera",stress:"la ne-VE-ra",pr:"ラ・ネベラ / ลา เนเบรา",th:"ตู้เย็น",en:"The fridge",
+       tr_th:"V = บ (เนเบรา) นึกถึง nieve (หิมะ) → ตู้ที่เย็นเหมือนหิมะ",
+       tr_es:"De 'nieve' -> aparato frío. Muy usada en casa.",ex:"El agua está en la nevera."},
+      {id:58,d:6,em:"👇",es:"Aquí",stress:"a-QUÍ",pr:"アキ / อากี",th:"ที่นี่ (ใกล้ตัว)",en:"Here",
+       tr_th:"เหมือนคำญี่ปุ่น ここ (โกะโกะ)",
+       tr_es:"Equivale a ここ (cerca del hablante).",ex:"La llave está aquí."},
+      {id:59,d:6,em:"👉",es:"Allí",stress:"a-YÍ",pr:"アジ / อายี",th:"ที่นั่น (ไกลออกไป)",en:"There",
+       tr_th:"เหมือนคำญี่ปุ่น あそこ (อะโซโกะ)",
+       tr_es:"Equivale a あそこ (lejos).",ex:"El baño está allí."},
+      {id:60,d:6,em:"⏰",es:"Ahora",stress:"a-O-ra",pr:"アオラ / อาโอรา",th:"ตอนนี้ / เดี๋ยวนี้",en:"Now",
+       tr_th:"H เงียบ! อ่านว่า อา-โอ-รา (いま)",
+       tr_es:"H muda en medio de la palabra (a-O-ra).",ex:"Ahora vivo en España."},
+{id:64,d:1,em:"🙇‍♀️",es:"Lo siento",stress:"lo SIEN-to",pr:"ロ・シエント / โล เซียนโต",th:"ขอโทษจริงๆ / เสียใจด้วย",en:"I'm sorry",tr_th:"หนักแน่นกว่า Perdona ใช้เมื่อทำผิดจริงๆ",tr_es:"Más fuerte que 'perdona': para disculparse de verdad.",ex:"Lo siento mucho."},
+{id:65,d:2,em:"👵",es:"Mi suegra",stress:"mi SUE-gra",pr:"ミ・スエグラ / มิ ซูเอกรา",th:"แม่สามีของฉัน",en:"My mother-in-law",tr_th:"suegra = แม่สามี (suegro = พ่อสามี)",tr_es:"Suegra = madre de tu marido. Suegro = padre.",ex:"Mi suegra es muy simpática."},
+{id:66,d:3,em:"🌙",es:"Hasta mañana",stress:"AS-ta ma-ÑA-na",pr:"アスタ・マニャーナ / อาสตา มันยานา",th:"เจอกันพรุ่งนี้",en:"See you tomorrow",tr_th:"ñ = ニャ เหมือน 'ญา'",tr_es:"La ñ suena como 'nya' (ニャ).",ex:"Buenas noches, hasta mañana."},
+{id:67,d:6,em:"🍽️",es:"Tengo hambre / sed",stress:"TEN-go AM-bre / SED",pr:"テンゴ・アンブレ・セド / เตงโก อัมเบร เซด",th:"ฉันหิวข้าว / ฉันหิวน้ำ",en:"I'm hungry / thirsty",tr_th:"แปลตรงตัวว่า 'ฉันมีความหิว' ใช้ Tengo เหมือนบอกอายุ",tr_es:"Se 'tiene' hambre y sed, como se 'tienen' años.",ex:"Tengo hambre. Quiero un café."},
+];
+
+    /* ==========================================================================
+       3. CLOZE CARDS (18 HIGH-VALUE FILL-IN-THE-BLANK CARDS FOR SRS & ANKI)
+       ========================================================================== */
+    const CLOZE_CARDS = [
+      {id:"c1",d:1,prompt:"Hola, ___, ¿qué tal?",ans:"buenas",full:"Hola, buenas, ¿qué tal?",th:"สวัสดีค่ะ เป็นไงบ้าง?",pr:"ブエナス / บูเอนาส"},
+      {id:"c2",d:1,prompt:"—Perdona. —No ___ nada.",ans:"pasa",full:"No pasa nada.",th:"ไม่เป็นไรเลย",pr:"パサ / ปาซา"},
+      {id:"c3",d:1,prompt:"Agua, ___ favor.",ans:"por",full:"Agua, por favor.",th:"ขอน้ำเปล่าหน่อยค่ะ",pr:"ポル / ปอร์"},
+      {id:"c4",d:2,prompt:"Hola, ___ llamo {NAME}.",ans:"me",full:"Hola, me llamo {NAME}.",th:"สวัสดีค่ะ ฉันชื่อ {NAME}",pr:"メ / เม"},
+      {id:"c5",d:2,prompt:"___ de Tailandia.",ans:"Soy",full:"Soy de Tailandia.",th:"ฉันมาจากประเทศไทย",pr:"ソイ / ซอย"},
+      {id:"c6",d:2,prompt:"Vivo ___ España con mi marido.",ans:"en",full:"Vivo en España con mi marido.",th:"ฉันอาศัยอยู่ที่สเปนกับสามี",pr:"エン / เอน"},
+      {id:"c7",d:3,prompt:"Perdona, no ___.",ans:"entiendo",full:"Perdona, no entiendo.",th:"ขอโทษค่ะ ฉันไม่เข้าใจ",pr:"エンティエンド / เอนเตียนโด"},
+      {id:"c8",d:3,prompt:"Más ___, por favor.",ans:"despacio",full:"Más despacio, por favor.",th:"ช้าลงหน่อย กรุณา",pr:"デスパシオ / เดสปาซิโอ"},
+      {id:"c9",d:3,prompt:"___ un poco de español.",ans:"Hablo",full:"Hablo un poco de español.",th:"ฉันพูดสเปนได้นิดหน่อย",pr:"アブロ / อาบโล"},
+      {id:"c10",d:4,prompt:"Son cinco ___.",ans:"euros",full:"Son cinco euros.",th:"ราคา 5 ยูโรค่ะ",pr:"エウロス / เอวโรส"},
+      {id:"c11",d:4,prompt:"___ veinte años.",ans:"Tengo",full:"Tengo veinte años.",th:"ฉันอายุ 20 ปี",pr:"テンゴ / เตงโก"},
+      {id:"c12",d:4,prompt:"Perdona, ¿cuánto ___?",ans:"cuesta",full:"Perdona, ¿cuánto cuesta?",th:"ขอโทษค่ะ ราคาเท่าไหร่คะ?",pr:"クエスタ / กเวสตา"},
+      {id:"c13",d:5,prompt:"Quiero un café con ___.",ans:"leche",full:"Quiero un café con leche.",th:"ขอกาแฟใส่นม 1 แก้วค่ะ",pr:"レチェ / เลเช"},
+      {id:"c14",d:5,prompt:"La ___, por favor.",ans:"cuenta",full:"La cuenta, por favor.",th:"เก็บเงินด้วยค่ะ",pr:"クエンタ / กเวนตา"},
+      {id:"c15",d:5,prompt:"¡Qué ___! Muchas gracias.",ans:"rico",full:"¡Qué rico! Muchas gracias.",th:"อร่อยจังเลย! ขอบคุณมากค่ะ",pr:"リコ / ริโก"},
+      {id:"c16",d:6,prompt:"Perdona, ¿___ está el baño?",ans:"dónde",full:"Perdona, ¿dónde está el baño?",th:"ขอโทษค่ะ ห้องน้ำอยู่ที่ไหนคะ?",pr:"ドンデ / ดอนเด"},
+      {id:"c17",d:6,prompt:"El agua está en la ___.",ans:"nevera",full:"El agua está en la nevera.",th:"น้ำอยู่ในตู้เย็นค่ะ",pr:"ネベラ / เนเบรา"},
+      {id:"c18",d:6,prompt:"La llave está ___.",ans:"aquí",full:"La llave está aquí.",th:"กุญแจอยู่ที่นี่ค่ะ",pr:"アキ / อากี"}
+    ];
+
+    /* ==========================================================================
+       4. DAILY LESSONS DATA (DAYS 1–7, RECYCLING + 2 MOLDS/DAY + USTED BOX)
+       ========================================================================== */
+    const DAYS_DATA = [
+      {
+        day: 1,
+        title_th: "ทักทายและมารยาทที่ใช้จริงในสเปน", title_es: "Saludos y cortesía real en España",
+        recycled: [],
+        gTitle_th: "ไวยากรณ์สั้นๆ: เพศ (-o / -a) และเครื่องหมาย ¿? ¡!",
+        gTitle_es: "Micro-gramática: Género (-o / -a) y signos ¿? ¡!",
+        gPts_th: [
+          "<strong>เครื่องหมายกลับหัว:</strong> ภาษาสเปนมี <strong>¿</strong> และ <strong>¡</strong> ด้านหน้าเสมอ เพื่อให้รู้ล่วงหน้าว่าต้องทำเสียงสูง",
+          "<strong>เพศของคำ:</strong> <em>Buenos días</em> (เพศชาย -o) แต่ <em>Buenas tardes / Buenas noches</em> (เพศหญิง -a)",
+          "<strong>คำติดปากสเปน:</strong> <em>Hola, buenas</em> ใช้ได้ทั้งวัน • <em>Vale</em> = โอเค • <em>No pasa nada</em> = ไม่เป็นไรเลย"
+        ],
+        gPts_es: [
+          "<strong>Signos ¿ ¡:</strong> Avisan desde el inicio de la entonación de pregunta o exclamación.",
+          "<strong>Género:</strong> <em>Buenos días</em> (masc.) frente a <em>Buenas tardes / noches</em> (fem.).",
+          "<strong>Uso real en España:</strong> <em>Hola, buenas</em> (comodín diario), <em>Vale</em> (OK) y <em>No pasa nada</em>."
+        ],
+        molds: [
+          {
+            head: "Buenas + [เวลา / ช่วงวัน]", head_es: "Buenas + [momento del día]",
+            sub_th: "เปลี่ยนคำหลังเพื่อทักทายตามเวลาจริง", sub_es: "Cambia el final según la hora",
+            exs: [
+              { es: "Hola, buenas.", th: "สวัสดีค่ะ (ใช้ได้ทุกเวลา)" },
+              { es: "Buenos días.", th: "สวัสดีตอนเช้า (ถึง 14:00)" },
+              { es: "Buenas tardes.", th: "สวัสดีตอนบ่าย" },
+              { es: "Buenas noches.", th: "สวัสดีตอนค่ำ / ราตรีสวัสดิ์" },
+              { es: "Buenas tardes, gracias.", th: "สวัสดีตอนบ่าย ขอบคุณค่ะ" }
+            ]
+          },
+          {
+            head: "[คำขอ] + por favor", head_es: "[Petición] + por favor",
+            sub_th: "เติม por favor ท้ายคำเพื่อความสุภาพทันที", sub_es: "Añade 'por favor' para sonar siempre educada",
+            exs: [
+              { es: "Perdona, por favor.", th: "ขอโทษนะคะ กรุณา..." },
+              { es: "Agua, por favor.", th: "ขอน้ำเปล่าหน่อยค่ะ" },
+              { es: "Café, por favor.", th: "ขอกาแฟหน่อยค่ะ" },
+              { es: "Vale, gracias.", th: "โอเค ขอบคุณค่ะ" },
+              { es: "No pasa nada, gracias.", th: "ไม่เป็นไรเลย ขอบคุณค่ะ" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: เจอเพื่อนบ้านตอนเช้า", t_es: "Diálogo 1: Con un vecino por la mañana",
+            lines: [
+              { sp_th: "เพื่อนบ้าน", sp_es: "Vecino", es: "¡Hola, buenas! Buenos días.", th: "สวัสดีครับ สวัสดีตอนเช้า" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Buenos días, gracias.", th: "สวัสดีตอนเช้าค่ะ ขอบคุณค่ะ" },
+              { sp_th: "เพื่อนบ้าน", sp_es: "Vecino", es: "Perdona, pasa tú primero.", th: "ขอโทษครับ เชิญคุณเดินก่อนเลย" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Vale, muchas gracias.", th: "โอเค ขอบคุณมากค่ะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: เดินชนกันเล็กน้อยในร้าน", t_es: "Diálogo 2: Pequeño tropiezo en una tienda",
+            lines: [
+              { sp_th: "คุณ", sp_es: "Ella", es: "¡Perdona!", th: "ขอโทษค่ะ!" },
+              { sp_th: "ลูกค้า", sp_es: "Cliente", es: "No pasa nada, tranquila.", th: "ไม่เป็นไรเลยครับ สบายใจได้" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Gracias. Buenas tardes.", th: "ขอบคุณค่ะ สวัสดีตอนบ่ายค่ะ" },
+              { sp_th: "ลูกค้า", sp_es: "Cliente", es: "De nada. Buenas tardes.", th: "ไม่เป็นไรครับ สวัสดีตอนบ่าย" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 1:</strong> Abre la puerta de casa 5 veces fingiendo distintas horas del día (mañana, tarde, noche) o choca suavemente con ella para que suelte automáticamente 'Hola, buenas', 'Perdona', 'No pasa nada' y 'Vale'."
+      },
+      {
+        day: 2,
+        title_th: "แนะนำตัว ครอบครัว และรู้จักคำว่า usted", title_es: "Presentarse, familia y reconocimiento de usted",
+        recycled: [1, 2, 5, 8, 10],
+        gTitle_th: "ไวยากรณ์สั้นๆ: Llamarse / Ser / Vivir และเพศของ Encantada",
+        gTitle_es: "Micro-gramática: Llamarse / Ser / Vivir y Encantada",
+        gPts_th: [
+          "<strong>กริยาประธาน 'ฉัน (Yo)' ลงท้ายด้วย -o:</strong> <em>Me llam<strong>o</strong></em> (ฉันชื่อ), <em>Viv<strong>o</strong></em> (ฉันอยู่)",
+          "<strong>Encantada vs Mucho gusto:</strong> ในสเปนใช้ <em>Encantada</em> (ผู้หญิง) บ่อยที่สุด ส่วน <em>Mucho gusto</em> ใช้ได้เช่นกัน",
+          "<strong>Mi = ของฉัน:</strong> <em>Mi marido</em> (สามีฉัน), <em>Mi madre</em> (แม่ฉัน), <em>Mi padre</em> (พ่อฉัน)"
+        ],
+        gPts_es: [
+          "<strong>Primera persona en -o:</strong> <em>Me llam<strong>o</strong></em>, <em>Viv<strong>o</strong></em>.",
+          "<strong>Encantada (principal):</strong> Termina en -a porque es mujer (<em>Mucho gusto</em> es alternativa válida).",
+          "<strong>Posesivo Mi:</strong> <em>Mi marido, mi madre, mi padre.</em>"
+        ],
+        ustedBox: {
+          t_th: "👔 รู้ไว้ฟังออก: Tú (กันเอง) vs Usted (สุภาพทางการ)",
+          t_es: "👔 Tú y usted (solo reconocimiento)",
+          desc_th: "ไม่ต้องกังวลเรื่องผันกริยา แค่ให้ <strong>จำเสียงได้</strong> เวลาคุณหมอ เจ้าหน้าที่ หรือผู้ใหญ่ในครอบครัวสามีพูดสุภาพกับคุณ:",
+          desc_es: "No hace falta producirlo aún, solo reconocerlo cuando lo oiga en el médico, trámites o con mayores:",
+          items: [
+            { es: "¿Cómo se llama usted?", th: "คุณชื่ออะไรครับ/คะ? (แบบสุภาพของ ¿Cómo te llamas?)" },
+            { es: "¿Cómo está usted?", th: "คุณสบายดีไหมครับ/คะ? (แบบสุภาพของ ¿Cómo estás?)" }
+          ]
+        },
+        molds: [
+          {
+            head: "Me llamo / Soy de ___", head_es: "Me llamo / Soy de ___",
+            sub_th: "โครงสร้างแนะนำตัวและถิ่นกำเนิด", sub_es: "Estructura para presentarse",
+            exs: [
+              { es: "Me llamo {NAME}.", th: "ฉันชื่อ {NAME}" },
+              { es: "Soy de Tailandia.", th: "ฉันมาจากประเทศไทย" },
+              { es: "Vivo en España.", th: "ฉันอาศัยอยู่ที่สเปน" },
+              { es: "Soy de Bangkok.", th: "ฉันมาจากกรุงเทพฯ" },
+              { es: "Vivo en Madrid.", th: "ฉันอาศัยอยู่ที่มาดริด" }
+            ]
+          },
+          {
+            head: "Mi + [คนในครอบครัว]", head_es: "Mi + [familia]",
+            sub_th: "แนะนำคนในครอบครัวแบบสั้นและชัด", sub_es: "Hablar de tu familia",
+            exs: [
+              { es: "Mi marido es español.", th: "สามีของฉันเป็นคนสเปน" },
+              { es: "Mi madre vive en Tailandia.", th: "แม่ของฉันอยู่ที่ไทย" },
+              { es: "Mi padre vive en Tailandia.", th: "พ่อของฉันอยู่ที่ไทย" },
+              { es: "Vivo con mi marido.", th: "ฉันอยู่กับสามี" },
+              { es: "Mi marido está muy bien.", th: "สามีฉันสบายดีมาก" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: แนะนำตัวกับเพื่อนของสามี (ทบทวนคำวันที่ 1)", t_es: "Diálogo 1: Conociendo a un amigo (recicla Día 1)",
+            lines: [
+              { sp_th: "เพื่อน", sp_es: "Amigo", es: "¡Hola, buenas! Soy Carlos. ¿Cómo te llamas?", th: "สวัสดีครับ ผมคาร์ลอส คุณชื่ออะไรครับ?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Hola, me llamo {NAME}. Encantada.", th: "สวัสดีค่ะ ฉันชื่อ {NAME} ยินดีที่ได้รู้จักค่ะ" },
+              { sp_th: "เพื่อน", sp_es: "Amigo", es: "¿Cómo estás? ¿De dónde eres?", th: "สบายดีไหมครับ? คุณมาจากไหน?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Muy bien, gracias, ¿y tú? Soy de Tailandia y vivo en España con mi marido.", th: "สบายดีมากค่ะ ขอบคุณ แล้วคุณล่ะ? ฉันมาจากไทยและอยู่ที่สเปนกับสามีค่ะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: ที่คลินิก (ฝึกฟังคำว่า usted)", t_es: "Diálogo 2: En la consulta (reconociendo usted)",
+            lines: [
+              { sp_th: "คุณหมอ", sp_es: "Médico", es: "Buenos días. ¿Cómo se llama usted?", th: "สวัสดีตอนเช้าครับ คุณชื่ออะไรครับ?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Buenos días, me llamo {NAME}.", th: "สวัสดีตอนเช้าค่ะ ฉันชื่อ {NAME} ค่ะ" },
+              { sp_th: "คุณหมอ", sp_es: "Médico", es: "¿Cómo está usted hoy?", th: "วันนี้คุณสบายดีไหมครับ?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Muy bien, gracias. Vale.", th: "สบายดีมากค่ะ ขอบคุณค่ะ โอเคค่ะ" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 2:</strong> Haz dos rondas: 1) Como un amigo cercano ('¿Cómo te llamas?'). 2) Como un médico o funcionario ('¿Cómo se llama usted?', '¿Cómo está usted?') para que compruebe que entiende ambas formas."
+      },
+      {
+        day: 3,
+        title_th: "ประโยคช่วยชีวิตเวลาฟังไม่ทัน", title_es: "Frases de rescate y despedidas",
+        recycled: [1, 5, 6, 7, 9, 10],
+        gTitle_th: "ไวยากรณ์สั้นๆ: การปฏิเสธด้วย No และคำถาม ¿Qué es esto?",
+        gTitle_es: "Micro-gramática: Negación con No y ¿Qué es esto?",
+        gPts_th: [
+          "<strong>ปฏิเสธง่ายมาก:</strong> วาง <strong>No</strong> ไว้หน้ากริยาได้เลย เช่น <em>No entiendo</em> (ไม่เข้าใจ)",
+          "<strong>การออกเสียง Hablo:</strong> H เงียบ อ่านว่า <strong>อาบโล</strong> (A-blo) ไม่ใช่ อาโบล",
+          "<strong>Aquí tienes:</strong> ใช้พูดตอนยื่นของหรือยื่นเงินให้คนอื่น (คล้าย 'นี่ค่ะ')"
+        ],
+        gPts_es: [
+          "<strong>Negación:</strong> Solo colocar <strong>No</strong> antes del verbo (<em>No entiendo</em>).",
+          "<strong>Pronunciación de Hablo:</strong> H muda, sílabas A-blo (อาบโล).",
+          "<strong>Aquí tienes:</strong> Muy útil al entregar dinero, documentos o un objeto."
+        ],
+        molds: [
+          {
+            head: "Perdona, [ประโยคช่วยชีวิต]", head_es: "Perdona, [frase de rescate]",
+            sub_th: "ขึ้นต้นด้วย Perdona แล้วต่อด้วยประโยคขอความช่วยเหลือ", sub_es: "Empieza con 'Perdona' para interrumpir con educación",
+            exs: [
+              { es: "Perdona, no entiendo.", th: "ขอโทษค่ะ ฉันไม่เข้าใจ" },
+              { es: "Perdona, más despacio, por favor.", th: "ขอโทษค่ะ ช้าลงหน่อยค่ะ" },
+              { es: "Perdona, ¿puedes repetir?", th: "ขอโทษค่ะ พูดอีกครั้งได้ไหมคะ?" },
+              { es: "Perdona, hablo un poco de español.", th: "ขอโทษค่ะ ฉันพูดสเปนได้นิดหน่อย" },
+              { es: "Perdona, ¿qué es esto?", th: "ขอโทษค่ะ นี่คืออะไรคะ?" }
+            ]
+          },
+          {
+            head: "Sí / No + [คำสุภาพ]", head_es: "Sí / No + [cortesía]",
+            sub_th: "ตอบรับหรือปฏิเสธอย่างเป็นธรรมชาติ", sub_es: "Responder con naturalidad",
+            exs: [
+              { es: "Sí, por favor.", th: "ใช่ค่ะ กรุณา" },
+              { es: "No, gracias.", th: "ไม่ค่ะ ขอบคุณ" },
+              { es: "Sí, vale.", th: "ใช่ค่ะ โอเค" },
+              { es: "No, no entiendo.", th: "ไม่ค่ะ ฉันไม่เข้าใจ" },
+              { es: "Sí, aquí tienes.", th: "ใช่ค่ะ นี่ค่ะ" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: คนสเปนพูดเร็วเกินไป (ทบทวนคำวันที่ 1-2)", t_es: "Diálogo 1: Alguien habla rápido (recicla Días 1-2)",
+            lines: [
+              { sp_th: "เพื่อนบ้าน", sp_es: "Vecino", es: "Hola, buenas, ¿sabes si han traído el paquete del cuarto?", th: "(พูดเร็ว) สวัสดีครับ รู้ไหมว่าเขามาส่งพัสดุชั้น 4 หรือยัง?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Perdona, no entiendo. Hablo un poco de español.", th: "ขอโทษค่ะ ฉันไม่เข้าใจ ฉันพูดสเปนได้นิดหน่อย" },
+              { sp_th: "เพื่อนบ้าน", sp_es: "Vecino", es: "Ah, no pasa nada. ¿Tienes mi paquete?", th: "อ๋อ ไม่เป็นไรเลยครับ พัสดุผมอยู่ที่คุณไหม?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "¡Ah, sí! Aquí tienes. Hasta luego.", th: "อ๋อ ใช่ค่ะ! นี่ค่ะ แล้วเจอกันใหม่ค่ะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: ถามของในร้านเบเกอรี่", t_es: "Diálogo 2: En la panadería",
+            lines: [
+              { sp_th: "คุณ", sp_es: "Ella", es: "Buenos días. Perdona, ¿qué es esto?", th: "สวัสดีตอนเช้าค่ะ ขอโทษค่ะ นี่คืออะไรคะ?" },
+              { sp_th: "คนขาย", sp_es: "Vendedor", es: "Es una magdalena.", th: "มันคือขนมมักดาเลน่าครับ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "¿Puedes repetir? Más despacio, por favor.", th: "พูดอีกครั้งได้ไหมคะ? ช้าๆ หน่อยค่ะ" },
+              { sp_th: "คนขาย", sp_es: "Vendedor", es: "Mag-da-le-na. ¿Quieres una?", th: "มัก-ดา-เล-น่า รับสักชิ้นไหมครับ?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Sí, por favor. Muchas gracias, adiós.", th: "ค่ะ กรุณา ขอบคุณมากค่ะ ลาก่อนค่ะ" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 3:</strong> Háblale en español rápido y normal. Su única misión es interrumpirte con una sonrisa diciendo 'Perdona, no entiendo. Más despacio, por favor' o '¿Puedes repetir?'."
+      },
+      {
+        day: 4,
+        title_th: "ตัวเลข 1–20 เงินยูโร และถามราคา", title_es: "Números 1–20, euros y precios",
+        recycled: [5, 6, 7, 10, 25, 28],
+        gTitle_th: "ไวยากรณ์สั้นๆ: กริยา Tener (มี) และ Quiero (อยากได้)",
+        gTitle_es: "Micro-gramática: Tener (edad) y Quiero (pedir)",
+        gPts_th: [
+          "<strong>บอกอายุใช้ Tengo:</strong> <em>Tengo 20 años</em> (ฉันมี 20 ปี) • ถามว่า <em>¿Cuántos años tienes?</em>",
+          "<strong>เงินยูโร:</strong> อ่านว่า <strong>เอวโรส</strong> (<em>euros</em>) เช่น <em>Son cinco euros</em> (5 ยูโร)",
+          "<strong>Quiero + สิ่งของ + por favor:</strong> โครงสร้างสั่งของที่ง่ายและใช้ได้ทุกที่"
+        ],
+        gPts_es: [
+          "<strong>Edad con TENER:</strong> <em>Tengo... años</em> / <em>¿Cuántos años tienes?</em>",
+          "<strong>Dinero:</strong> <em>euros</em> (เอวโรส / エウロス).",
+          "<strong>Pedir:</strong> <em>Quiero + [cosa] + por favor</em>."
+        ],
+        molds: [
+          {
+            head: "Quiero ___", head_es: "Quiero ___",
+            sub_th: "เปลี่ยนคำหลังเพื่อบอกสิ่งที่ต้องการ", sub_es: "Cambia el final para pedir cualquier cosa",
+            exs: [
+              { es: "Quiero agua, por favor.", th: "ขอน้ำเปล่าหน่อยค่ะ" },
+              { es: "Quiero un poco de agua.", th: "ขอน้ำเปล่านิดหน่อยค่ะ" },
+              { es: "Quiero esto, por favor.", th: "ขออันนี้หน่อยค่ะ" },
+              { es: "Quiero dos, por favor.", th: "ขอสองอันค่ะ" },
+              { es: "Quiero cinco euros.", th: "ขอ 5 ยูโรค่ะ" }
+            ]
+          },
+          {
+            head: "Son [ตัวเลข] euros", head_es: "Son [número] euros",
+            sub_th: "ฝึกฟังและพูดราคาเป็นยูโร", sub_es: "Practicar precios reales en euros",
+            exs: [
+              { es: "Son dos euros.", th: "2 ยูโรค่ะ" },
+              { es: "Son cinco euros.", th: "5 ยูโรค่ะ" },
+              { es: "Son diez euros.", th: "10 ยูโรค่ะ" },
+              { es: "Son catorce euros.", th: "14 ยูโรค่ะ" },
+              { es: "Son veinte euros.", th: "20 ยูโรค่ะ" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: ซื้อของและถามราคา (ทบทวนคำวันที่ 1-3)", t_es: "Diálogo 1: Comprando en una tienda (recicla Días 1-3)",
+            lines: [
+              { sp_th: "คุณ", sp_es: "Ella", es: "Hola, buenas. Perdona, ¿qué es esto? ¿Cuánto cuesta?", th: "สวัสดีค่ะ ขอโทษค่ะ นี่คืออะไรคะ? ราคาเท่าไหร่คะ?" },
+              { sp_th: "คนขาย", sp_es: "Vendedor", es: "Son panecillos. Cuesta tres euros.", th: "ขนมปังก้อนเล็กครับ ราคา 3 ยูโร" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Vale, quiero dos, por favor.", th: "โอเค ขอ 2 ถุงค่ะ" },
+              { sp_th: "คนขาย", sp_es: "Vendedor", es: "Son seis euros.", th: "ทั้งหมด 6 ยูโรครับ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Aquí tienes diez euros. Muchas gracias, hasta luego.", th: "นี่ 10 ยูโรค่ะ ขอบคุณมากค่ะ แล้วเจอกันใหม่ค่ะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: คุยเรื่องอายุกับญาติสามี", t_es: "Diálogo 2: Preguntando la edad",
+            lines: [
+              { sp_th: "ญาติ", sp_es: "Familiar", es: "{NAME}, ¿cuántos años tienes?", th: "{NAME} คุณอายุเท่าไหร่แล้ว?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Tengo veinte años. ¿Y tú?", th: "ฉันอายุ 20 ปีค่ะ แล้วคุณล่ะคะ?" },
+              { sp_th: "ญาติ", sp_es: "Familiar", es: "Yo tengo dieciocho.", th: "ฉันอายุ 18 ค่ะ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "¡Ah, muy bien!", th: "อ๋อ ดีจังเลยค่ะ!" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 4:</strong> Coge 3 objetos de casa y ponles precios entre 1 y 20 euros. Ella debe preguntar '¿Cuánto cuesta?' y tú decir el precio para que ella responda 'Vale, aquí tienes... euros'."
+      },
+      {
+        day: 5,
+        title_th: "สั่งกาแฟ บาร์ และมื้ออาหารกับครอบครัว", title_es: "En el bar, café y comidas en familia",
+        recycled: [1, 5, 6, 7, 10, 28, 35, 39],
+        gTitle_th: "ไวยากรณ์สั้นๆ: Me gusta / No me gusta และคำพูดบนโต๊ะอาหาร",
+        gTitle_es: "Micro-gramática: Me gusta / No me gusta y cortesía en la mesa",
+        gPts_th: [
+          "<strong>บอกความชอบ:</strong> <em>Me gusta + สิ่งที่ชอบ</em> • ถ้าไม่ชอบแค่เติม No → <em>No me gusta</em>",
+          "<strong>วัฒนธรรมบาร์สเปน:</strong> สั่งง่ายๆ ว่า <em>Un café con leche</em> หรือ <em>Una caña, por favor</em> แล้วตอนจบพูด <em>La cuenta, por favor</em>",
+          "<strong>บนโต๊ะอาหาร:</strong> ก่อนกินพูด <em>¡Que aproveche!</em> • อร่อยพูด <em>¡Qué rico!</em>"
+        ],
+        gPts_es: [
+          "<strong>Gustos:</strong> <em>Me gusta</em> / <em>No me gusta</em>.",
+          "<strong>En el bar:</strong> <em>Un café con leche</em>, <em>Una caña</em> y <em>La cuenta, por favor</em>.",
+          "<strong>En la mesa:</strong> <em>¡Que aproveche!</em> y <em>¡Qué rico!</em>."
+        ],
+        molds: [
+          {
+            head: "Me gusta / No me gusta ___", head_es: "Me gusta / No me gusta ___",
+            sub_th: "บอกสิ่งที่ชอบหรือไม่ชอบได้ทันที", sub_es: "Expresar gustos en cualquier situación",
+            exs: [
+              { es: "Me gusta el café con leche.", th: "ฉันชอบกาแฟใส่นม" },
+              { es: "Me gusta España.", th: "ฉันชอบประเทศสเปน" },
+              { es: "Me gusta una caña.", th: "ฉันชอบเบียร์สดแก้วเล็ก" },
+              { es: "No me gusta el café sin leche.", th: "ฉันไม่ชอบกาแฟไม่ใส่นม" },
+              { es: "Me gusta mucho, ¡qué rico!", th: "ฉันชอบมาก อร่อยจัง!" }
+            ]
+          },
+          {
+            head: "Quiero [เครื่องดื่ม] + [เงื่อนไข]", head_es: "Quiero [bebida] + [detalle]",
+            sub_th: "สั่งเครื่องดื่มในบาร์หรือร้านกาแฟแบบคนท้องถิ่น", sub_es: "Pedir en cafeterías como un local",
+            exs: [
+              { es: "Quiero un café con leche, por favor.", th: "ขอกาแฟใส่นม 1 แก้วค่ะ" },
+              { es: "Quiero un café sin azúcar.", th: "ขอกาแฟไม่ใส่น้ำตาลค่ะ" },
+              { es: "Quiero un café para llevar.", th: "ขอกาแฟกลับบ้านค่ะ" },
+              { es: "Quiero una caña, por favor.", th: "ขอเบียร์สดแก้วเล็ก 1 แก้วค่ะ" },
+              { es: "Quiero agua, por favor.", th: "ขอน้ำเปล่าค่ะ" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: สั่งเครื่องดื่มและเช็กบิลในบาร์ (ทบทวนคำวันที่ 1-4)", t_es: "Diálogo 1: En el bar (recicla Días 1-4)",
+            lines: [
+              { sp_th: "พนักงาน", sp_es: "Camarero", es: "Hola, buenas, ¿qué quieres?", th: "สวัสดีครับ รับอะไรดีครับ?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Hola. Quiero un café con leche sin azúcar y una caña, por favor.", th: "สวัสดีค่ะ ขอกาแฟใส่นมไม่ใส่น้ำตาล 1 แก้ว กับเบียร์สดแก้วเล็ก 1 แก้วค่ะ" },
+              { sp_th: "พนักงาน", sp_es: "Camarero", es: "Vale, aquí tienes.", th: "โอเค นี่ครับ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Muchas gracias. Perdona, la cuenta, por favor.", th: "ขอบคุณมากค่ะ ขอโทษนะคะ เก็บเงินด้วยค่ะ" },
+              { sp_th: "พนักงาน", sp_es: "Camarero", es: "Son cuatro euros.", th: "4 ยูโรครับ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Aquí tienes cinco euros. Hasta luego.", th: "นี่ 5 ยูโรค่ะ แล้วเจอกันใหม่ค่ะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: กินข้าวบ้านแม่สามี", t_es: "Diálogo 2: Comiendo con tu familia",
+            lines: [
+              { sp_th: "แม่สามี", sp_es: "Suegra", es: "¡Que aproveche a todos!", th: "ทานให้อร่อยนะทุกคน!" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "¡Que aproveche! ¡Mmm, qué rico!", th: "ทานให้อร่อยค่ะ! อื้ม อร่อยจังเลยค่ะ!" },
+              { sp_th: "แม่สามี", sp_es: "Suegra", es: "¿Te gusta? ¿Quieres un poco más?", th: "ชอบไหมจ๊ะ? เอาเพิ่มอีกหน่อยไหม?" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Sí, me gusta mucho. Un poco más, por favor. Muchas gracias.", th: "ค่ะ ชอบมากเลย ขอเพิ่มอีกนิดนะคะ ขอบคุณมากค่ะ" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 5:</strong> Haz de camarero en un bar español. Pídele que ordene un café con leche (sin azúcar o para llevar) y una caña, y que al final pida 'La cuenta, por favor'."
+      },
+      {
+        day: 6,
+        title_th: "ในบ้าน ของใช้ และถามตำแหน่ง", title_es: "En casa, objetos y ubicación",
+        recycled: [5, 6, 7, 10, 18, 28, 43],
+        gTitle_th: "ไวยากรณ์สั้นๆ: ¿Dónde está...? + El / La + Necesito",
+        gTitle_es: "Micro-gramática: ¿Dónde está...? + El / La + Necesito",
+        gPts_th: [
+          "<strong>ถามตำแหน่งใช้ Estar:</strong> <em>¿Dónde <strong>está</strong> el baño?</em> → ตอบว่า <em><strong>Está</strong> aquí / allí</em>",
+          "<strong>คำนำหน้านาม:</strong> <strong>El</strong> (เพศชาย: <em>el baño</em>) • <strong>La</strong> (เพศหญิง: <em>la llave, la puerta, la mesa, la nevera</em>)",
+          "<strong>Necesito...:</strong> ใช้บอกสิ่งที่จำเป็นต้องใช้ตอนนี้ (<em>Necesito la llave ahora</em>)"
+        ],
+        gPts_es: [
+          "<strong>Ubicación con ESTAR:</strong> <em>¿Dónde está...? — Está aquí / allí.</em>",
+          "<strong>Artículos El / La:</strong> <em>el baño</em> vs <em>la llave, la puerta, la mesa, la nevera</em>.",
+          "<strong>Necesito...:</strong> Para expresar una necesidad inmediata."
+        ],
+        molds: [
+          {
+            head: "¿Dónde está ___?", head_es: "¿Dónde está ___?",
+            sub_th: "ถามหาสิ่งของหรือสถานที่ได้ทุกอย่าง", sub_es: "Preguntar por cualquier objeto o lugar",
+            exs: [
+              { es: "¿Dónde está el baño?", th: "ห้องน้ำอยู่ที่ไหนคะ?" },
+              { es: "¿Dónde está la llave?", th: "กุญแจอยู่ที่ไหนคะ?" },
+              { es: "¿Dónde está el agua?", th: "น้ำเปล่าอยู่ที่ไหนคะ?" },
+              { es: "¿Dónde está la mesa?", th: "โต๊ะอยู่ที่ไหนคะ?" },
+              { es: "¿Dónde está mi marido?", th: "สามีฉันอยู่ที่ไหนคะ?" }
+            ]
+          },
+          {
+            head: "Necesito ___", head_es: "Necesito ___",
+            sub_th: "บอกความจำเป็นแบบสั้นและชัดเจน", sub_es: "Expresar necesidades básicas",
+            exs: [
+              { es: "Necesito agua, por favor.", th: "ฉันต้องการน้ำเปล่าค่ะ" },
+              { es: "Necesito la llave ahora.", th: "ฉันต้องการกุญแจตอนนี้" },
+              { es: "Necesito un café con leche.", th: "ฉันต้องการกาแฟใส่นม" },
+              { es: "Necesito la cuenta, por favor.", th: "ฉันขอเช็กบิลค่ะ" },
+              { es: "Necesito cinco euros.", th: "ฉันต้องการเงิน 5 ยูโร" }
+            ]
+          }
+        ],
+        dialogues: [
+          {
+            t_th: "บทสนทนา 1: หากุญแจและน้ำในบ้าน (ทบทวนคำวันที่ 1-5)", t_es: "Diálogo 1: Buscando cosas en casa (recicla Días 1-5)",
+            lines: [
+              { sp_th: "คุณ", sp_es: "Ella", es: "Perdona, necesito la llave ahora. ¿Dónde está la llave?", th: "ขอโทษนะ ฉันต้องการกุญแจตอนนี้ กุญแจอยู่ที่ไหน?" },
+              { sp_th: "สามี", sp_es: "Marido", es: "Está allí, en la mesa, al lado de la puerta.", th: "อยู่ตรงนั้นบนโต๊ะ ข้างๆ ประตูจ้ะ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "¡Ah, vale! Y ¿dónde está el agua?", th: "อ๋อ โอเค! แล้วน้ำเปล่าอยู่ไหน?" },
+              { sp_th: "สามี", sp_es: "Marido", es: "El agua está en la nevera. Aquí tienes.", th: "น้ำอยู่ในตู้เย็นจ้ะ นี่จ้ะ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Muchas gracias.", th: "ขอบคุณมากนะ" }
+            ]
+          },
+          {
+            t_th: "บทสนทนา 2: ถามหาห้องน้ำในบาร์", t_es: "Diálogo 2: Preguntando por el baño en un bar",
+            lines: [
+              { sp_th: "คุณ", sp_es: "Ella", es: "Perdona, ¿dónde está el baño, por favor?", th: "ขอโทษนะคะ ห้องน้ำอยู่ที่ไหนคะ?" },
+              { sp_th: "พนักงาน", sp_es: "Camarero", es: "Está allí, a la derecha.", th: "อยู่ทางนั้นครับ ขวามือ" },
+              { sp_th: "คุณ", sp_es: "Ella", es: "Vale, muchas gracias.", th: "โอเค ขอบคุณมากค่ะ" },
+              { sp_th: "พนักงาน", sp_es: "Camarero", es: "De nada.", th: "ไม่เป็นไรครับ" }
+            ]
+          }
+        ],
+        husbandNote: "<strong>Roleplay Día 6:</strong> Esconde las llaves en la mesa o cerca de la puerta y una botella de agua en la nevera. Practicad preguntas reales con '¿Dónde está...?' y 'Necesito...'."
+      },
+      {
+        day: 7,
+        title_th: "ทบทวนเบาๆ เกมแปะ Post-it และเตรียมสอบ", title_es: "Repaso ligero, juego y preparación del examen",
+        isReviewDay: true,
+        recycled: [1, 11, 12, 21, 35, 41, 44, 52],
+        story: [
+          { es: "¡Hola, buenas! Me llamo {NAME} y soy de Tailandia.", th: "สวัสดีค่ะ! ฉันชื่อ {NAME} และฉันมาจากประเทศไทย" },
+          { es: "Ahora vivo en España con mi marido.", th: "ตอนนี้ฉันอาศัยอยู่ที่สเปนกับสามีของฉัน" },
+          { es: "Hablo un poco de español. Si alguien habla rápido, digo: «Perdona, no entiendo. Más despacio, por favor».", th: "ฉันพูดสเปนได้นิดหน่อย ถ้ามีคนพูดเร็ว ฉันพูดว่า 'ขอโทษค่ะ ไม่เข้าใจ ช้าลงหน่อยค่ะ'" },
+          { es: "Hoy vamos a un bar. Quiero un café con leche sin azúcar y mi marido quiere una caña.", th: "วันนี้เราไปบาร์กัน ฉันขอกาแฟใส่นมไม่ใส่น้ำตาล ส่วนสามีขอเบียร์สดแก้วเล็ก" },
+          { es: "¡Qué rico! Me gusta mucho. Perdona, ¿dónde está el baño? —Está allí.", th: "อร่อยจัง! ฉันชอบมาก ขอโทษค่ะ ห้องน้ำอยู่ไหนคะ? —อยู่ทางนั้นครับ" },
+          { es: "La cuenta, por favor. —Son cinco euros. —Aquí tienes. Muchas gracias, hasta luego.", th: "เก็บเงินด้วยค่ะ —5 ยูโรครับ —นี่ค่ะ ขอบคุณมากค่ะ แล้วเจอกันใหม่ค่ะ" }
+        ],
+        husbandNote: "<strong>Día 7:</strong> 1) Repasad las tarjetas pendientes en 'Flashcards'. 2) Revisad la pestaña 'Rutina 10 min' y pegad los Post-its por casa. 3) Haced el Examen Semanal (incluyendo la grabación de voz)."
+      }
+    ];
+
+    /* ==========================================================================
+       5. UPDATED WEEK 1 EXAM DATA (20 AUTO-GRADED + 5 ORAL MEDIARECORDER)
+       ========================================================================== */
+    const EXAM_DATA = {
+      p1: [
+        { audio: "Hola, buenas. Me llamo {NAME} y soy de Tailandia.", ans: 0,
+          opts_th: ["สวัสดีค่ะ ฉันชื่อ {NAME} และมาจากไทย", "สวัสดีตอนค่ำ ฉันอายุ 20 ปี", "ขอโทษค่ะ ฉันไม่เข้าใจ"],
+          opts_es: ["Hola, buenas. Me llamo {NAME} y soy de Tailandia", "Buenas noches, tengo 20 años", "Perdona, no entiendo"] },
+        { audio: "Perdona, no entiendo. Más despacio, por favor.", ans: 2,
+          opts_th: ["ขอบคุณมาก แล้วเจอกันใหม่", "ขอโทษค่ะ นี่คืออะไรคะ?", "ขอโทษค่ะ ไม่เข้าใจ ช้าลงหน่อยค่ะ"],
+          opts_es: ["Muchas gracias, hasta luego", "Perdona, ¿qué es esto?", "Perdona, no entiendo. Más despacio, por favor"] },
+        { audio: "Quiero un café con leche sin azúcar, por favor.", ans: 1,
+          opts_th: ["ขอเบียร์สดแก้วเล็ก 1 แก้วค่ะ", "ขอกาแฟใส่นมไม่ใส่น้ำตาลค่ะ", "ขอน้ำเปล่าใส่กลับบ้านค่ะ"],
+          opts_es: ["Quiero una caña", "Quiero un café con leche sin azúcar", "Quiero agua para llevar"] },
+        { audio: "Son catorce euros. Aquí tienes.", ans: 1,
+          opts_th: ["ฉันอายุ 14 ปี", "ราคา 14 ยูโร นี่ค่ะ", "ราคา 4 ยูโร ขอบคุณค่ะ"],
+          opts_es: ["Tengo 14 años", "Son 14 euros. Aquí tienes", "Son 4 euros. Gracias"] },
+        { audio: "El agua está en la nevera.", ans: 0,
+          opts_th: ["น้ำเปล่าอยู่ในตู้เย็น", "กุญแจอยู่บนโต๊ะ", "ห้องน้ำอยู่ทางนั้น"],
+          opts_es: ["El agua está en la nevera", "La llave está en la mesa", "El baño está allí"] },
+        { audio: "¿Cómo se llama usted?", ans: 2,
+          opts_th: ["คุณอายุเท่าไหร่?", "ราคาเท่าไหร่?", "คุณชื่ออะไรครับ/คะ? (แบบสุภาพ)"],
+          opts_es: ["¿Cuántos años tienes?", "¿Cuánto cuesta?", "¿Cómo se llama usted? (formal)"] }
+      ],
+      p2: [
+        { q_th: "ในสเปน คำว่า 'ยินดีที่ได้รู้จัก' (สำหรับผู้หญิงพูด) ที่นิยมที่สุดคือข้อใด?", q_es: "Forma principal para 'encantada' (mujer) en España:", opts: ["Encantada", "No pasa nada", "De nada"], ans: 0 },
+        { q_th: "มีคนพูดว่า 'Perdona' (ขอโทษ) คุณอยากตอบว่า 'ไม่เป็นไรเลย' พูดว่าอย่างไร?", q_es: "Alguien dice 'Perdona'. ¿Cómo respondes 'no pasa nada'?", opts: ["La cuenta, por favor", "No pasa nada", "Para llevar"], ans: 1 },
+        { q_th: "ถ้าจะยื่นเงินให้คนขายพร้อมพูดว่า 'นี่ค่ะ' ใช้คำใด?", q_es: "Al entregar dinero a alguien, dices:", opts: ["Aquí tienes", "Hasta luego", "Que aproveche"], ans: 0 },
+        { q_th: "คำว่า 'เบียร์สดแก้วเล็ก 1 แก้ว' ในบาร์สเปนเรียกว่าอะไร?", q_es: "¿Cómo se pide un vaso pequeño de cerveza de barril?", opts: ["Un café con leche", "Una caña", "Una nevera"], ans: 1 },
+        { q_th: "เมื่อกินเสร็จและอยากเรียกพนักงานเก็บเงิน ต้องพูดว่าอะไร?", q_es: "Para pedir la factura en un bar o restaurante:", opts: ["¡Qué rico!", "La cuenta, por favor", "¿Cuánto cuesta?"], ans: 1 },
+        { q_th: "สกุลเงิน 'ยูโร' ในภาษาสเปนเขียนและออกเสียงอย่างไร?", q_es: "¿Cómo se escribe y pronuncia 'euros'?", opts: ["euros (เอวโรส)", "años (อันยอส)", "vale (บาเล)"], ans: 0 },
+        { q_th: "เมื่อคุณหมอถามว่า '¿Cómo está usted?' ท่านกำลังถามเรื่องอะไร?", q_es: "Si el médico dice '¿Cómo está usted?', pregunta:",
+          opts_th: ["คุณสบายดีไหม? (แบบสุภาพ)", "คุณมาจากที่ไหน?", "ห้องน้ำอยู่ที่ไหน?"],
+          opts_es: ["¿Cómo está usted?", "¿De dónde eres?", "¿Dónde está el baño?"], ans: 0 },
+        { q_th: "คำว่า 'Vale' ที่คนสเปนใช้ทั้งวันแปลว่าอะไร?", q_es: "¿Qué significa 'Vale'?",
+          opts_th: ["ไม่ชอบ", "โอเค / ตกลง", "ช้าลงหน่อย"],
+          opts_es: ["No me gusta", "OK / De acuerdo", "Más despacio"], ans: 1 }
+      ],
+      p3: [
+        { q_th: "Hola, ___ llamo {NAME}.", q_es: "Hola, ___ llamo {NAME}.", opts: ["me", "te", "soy"], ans: 0 },
+        { q_th: "___ de Tailandia y vivo en España.", q_es: "___ de Tailandia y vivo en España.", opts: ["Tengo", "Soy", "Está"], ans: 1 },
+        { q_th: "___ un poco de español.", q_es: "___ un poco de español.", opts: ["Hablo", "Quiero", "Necesito"], ans: 0 },
+        { q_th: "Perdona, ¿___ está el baño?", q_es: "Perdona, ¿___ está el baño?", opts: ["qué", "cuánto", "dónde"], ans: 2 },
+        { q_th: "___ veinte años.", q_es: "___ veinte años.", opts: ["Soy", "Tengo", "Vivo"], ans: 1 },
+        { q_th: "ก่อนเริ่มทานอาหารกับครอบครัวสามี ควรพูดว่าอะไร?", q_es: "Antes de empezar a comer en familia, dices:", opts: ["¡Que aproveche!", "Adiós", "Sin azúcar"], ans: 0 }
+      ],
+      oral: [
+        { id: "o1", prompt_th: "1. ทักทายและแนะนำชื่อตัวเอง (สวัสดี ฉันชื่อ... ยินดีที่ได้รู้จัก)", prompt_es: "1. Saluda y preséntate (Hola, me llamo... Encantada)", model: "Hola, buenas. Me llamo {NAME}, encantada." },
+        { id: "o2", prompt_th: "2. บอกว่ามาจากไทยและอยู่ที่สเปนกับสามี", prompt_es: "2. Di de dónde eres y dónde vives", model: "Soy de Tailandia y vivo en España con mi marido." },
+        { id: "o3", prompt_th: "3. ขอให้คนพูดช้าลงเพราะไม่เข้าใจ", prompt_es: "3. Pide que hablen más despacio", model: "Perdona, no entiendo. Más despacio, por favor." },
+        { id: "o4", prompt_th: "4. สั่งกาแฟใส่นมไม่ใส่น้ำตาลและขอเก็บเงิน", prompt_es: "4. Pide un café con leche sin azúcar y la cuenta", model: "Quiero un café con leche sin azúcar. La cuenta, por favor." },
+        { id: "o5", prompt_th: "5. ถามหาห้องน้ำและกล่าวขอบคุณ", prompt_es: "5. Pregunta dónde está el baño y da las gracias", model: "Perdona, ¿dónde está el baño? Muchas gracias." }
+      ]
+    };
+
+    const POSTIT_ITEMS = [
+      { id: "p_puerta", es: "la puerta", th: "ประตู", pr: "ลา ปูเอร์ตา" },
+      { id: "p_nevera", es: "la nevera", th: "ตู้เย็น", pr: "ลา เนเบรา" },
+      { id: "p_llave", es: "la llave", th: "กุญแจ", pr: "ลา ยาเบ" },
+      { id: "p_mesa", es: "la mesa", th: "โต๊ะ", pr: "ลา เมซา" },
+      { id: "p_bano", es: "el baño", th: "ห้องน้ำ", pr: "เอล บันโย" },
+      { id: "p_cafe", es: "el café", th: "กาแฟ", pr: "เอล กาเฟ" },
+      { id: "p_agua", es: "el agua", th: "น้ำเปล่า", pr: "เอล อากวา" },
+      { id: "p_cama", es: "la cama", th: "เตียงนอน", pr: "ลา กามา" }
+    ];
+
+    /* ==========================================================================
+       6. STATE & SAFE LOCALSTORAGE (MIGRATES/IGNORES OLD KEYS SAFELY)
+       ========================================================================== */
+    let state = {
+      lang: "th",
+      studentName: DEFAULT_STUDENT_NAME,
+      activeTab: "plan",
+      currentDay: 1,
+      dayBlocks: {},     // { "1": [bool,bool,bool,bool,bool] }
+      srs: {},           // { cardKey: { nextReviewDate: "YYYY-MM-DD", interval: 0|1|3|7|14, reps: n } }
+      postits: {},       // { p_puerta: true }
+      examScore: null
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!state.studentName || !state.studentName.trim()) state.studentName = DEFAULT_STUDENT_NAME;
+        }
+      } catch (e) {
+        // Safely ignore corrupted or incompatible storage
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateTopDashboard();
+    }
+
+    function updateStudentName(val) {
+      const clean = (val || "").trim() || DEFAULT_STUDENT_NAME;
+      state.studentName = clean;
+      saveState();
+      renderAll();
+      showToast(L(`👤 บันทึกชื่อ "${clean}" แล้ว`, `👤 Nombre guardado: "${clean}"`));
+    }
+
+    function toggleLang() {
+      state.lang = state.lang === "th" ? "es" : "th";
+      document.documentElement.lang = state.lang;
+      saveState();
+      renderAll();
+      showToast(state.lang === "es" ? "🇪🇸 Modo Español activado" : "🇹🇭 กลับสู่โหมดภาษาไทยแล้ว");
+    }
+
+    /* ==========================================================================
+       7. SPEECH SYNTHESIS (es-ES) & WEB AUDIO CHIME
+       ========================================================================== */
+    let esVoice = null;
+    function initVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const vs = window.speechSynthesis.getVoices();
+      esVoice = vs.find(v => v.lang === "es-ES") || vs.find(v => v.lang && v.lang.toLowerCase().startsWith("es")) || null;
+    }
+    if ("speechSynthesis" in window) {
+      initVoices();
+      window.speechSynthesis.onvoiceschanged = initVoices;
+    }
+
+    function speakES(text, rate = 1.0, ev = null) {
+      if (ev) ev.stopPropagation();
+      const spoken = fmtName(text);
+      if (!("speechSynthesis" in window)) {
+        showToast(L("เบราว์เซอร์นี้ไม่รองรับเสียงอ่านอัตโนมัติ", "Este navegador no soporta voz automática."));
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(spoken);
+        u.lang = "es-ES";
+        u.rate = rate;
+        if (esVoice) u.voice = esVoice;
+        window.speechSynthesis.speak(u);
+      } catch (e) { showToast(L("ไม่สามารถเล่นเสียงได้", "No se pudo reproducir el audio.")); }
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.9);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.9);
+      } catch (e) {}
+    }
+
+    /* ==========================================================================
+       8. TIMER ENGINE (PRESERVED ACROSS LANGUAGE SWITCH)
+       ========================================================================== */
+    const PRESETS = [
+      { m: 30, th: "SRS 30น.", es: "SRS 30m", l_th: "ทบทวน SRS (30 น.)", l_es: "Repaso SRS (30 min)" },
+      { m: 10, th: "☕ พัก 10น.", es: "☕ Pausa 10m", l_th: "พักเบรก (10 น.)", l_es: "Descanso (10 min)" },
+      { m: 45, th: "เรียน 45น.", es: "Estudio 45m", l_th: "เรียน/ฝึกพูด (45 น.)", l_es: "Estudio / Oral (45 min)" },
+      { m: 15, th: "ควิซ 15น.", es: "Test 15m", l_th: "ควิซประจำวัน (15 น.)", l_es: "Mini Test (15 min)" }
+    ];
+    let tPresetIdx = 0, tSec = 1800, tInit = 1800, tInt = null;
+
+    function toggleTimerDrawer() { document.getElementById("timer-drawer").classList.toggle("open"); }
+    function renderTimerUI() {
+      const m = String(Math.floor(tSec / 60)).padStart(2, "0");
+      const s = String(tSec % 60).padStart(2, "0");
+      document.getElementById("timer-clock").textContent = `${m}:${s}`;
+      document.getElementById("top-timer-mini").textContent = tInt ? `${m}:${s}` : L("จับเวลา", "Timer");
+      document.getElementById("timer-label").textContent = L("ช่วง: ", "Bloque: ") + (state.lang === "es" ? PRESETS[tPresetIdx].l_es : PRESETS[tPresetIdx].l_th);
+      document.getElementById("timer-play-btn").textContent = tInt ? L("⏸ หยุด", "⏸ Pausa") : L("▶ เริ่ม", "▶ Iniciar");
+      document.getElementById("timer-reset-btn").textContent = L("↺ รีเซ็ต", "↺ Reiniciar");
+      document.getElementById("timer-presets").innerHTML = PRESETS.map((p, i) =>
+        `<button class="${i === tPresetIdx ? 'active-preset' : ''}" onclick="setPreset(${i})">${state.lang === 'es' ? p.es : p.th}</button>`
+      ).join("");
+    }
+    function setPreset(idx) { stopTimer(); tPresetIdx = idx; tInit = PRESETS[idx].m * 60; tSec = tInit; renderTimerUI(); }
+    function toggleTimer() {
+      if (tInt) { stopTimer(); return; }
+      tInt = setInterval(() => {
+        if (tSec > 0) { tSec--; renderTimerUI(); }
+        else { stopTimer(); playChime(); showToast(L("⏰ หมดเวลาแล้ว! พักเบรกดื่มน้ำ 10 นาทีนะ", "⏰ ¡Tiempo cumplido! Toca un descanso.")); }
+      }, 1000);
+      renderTimerUI();
+    }
+    function stopTimer() { clearInterval(tInt); tInt = null; renderTimerUI(); }
+    function resetTimer() { stopTimer(); tSec = tInit; renderTimerUI(); }
+
+    /* ==========================================================================
+       9. REAL SRS DECK GENERATOR (ES->TH, TH->ES, CLOZE)
+       ========================================================================== */
+    function getAllFlashcards() {
+      const deck = [];
+      VOCAB.forEach(v => {
+        deck.push({ key: `es_th_${v.id}`, type: "ES_TH", d: v.d, item: v });
+        deck.push({ key: `th_es_${v.id}`, type: "TH_ES", d: v.d, item: v });
+      });
+      CLOZE_CARDS.forEach(c => {
+        deck.push({ key: `cloze_${c.id}`, type: "CLOZE", d: c.d, item: c });
+      });
+      return deck;
+    }
+
+    function isCardDue(cardKey) {
+      const rec = state.srs[cardKey];
+      if (!rec || !rec.nextReviewDate) return true;
+      return rec.nextReviewDate <= todayISO();
+    }
+
+    function unlockedDay(){let m=0;for(let d=1;d<=7;d++){const a=state.dayBlocks[d];if(a&&a.some(Boolean))m=d;}return Math.max(1,Math.min(state.currentDay||1,m+1));}
+    function dueCards(){const u=unlockedDay(),t=todayISO();let q=Math.max(0,20-Object.values(state.srs).filter(r=>r&&r.first===t).length);return getAllFlashcards().filter(c=>c.d<=u&&isCardDue(c.key)).filter(c=>{if(state.srs[c.key])return true;if(q>0){q--;return true;}return false;});}
+    function updateTopDashboard() {
+      let totalBlocks = 35, doneBlocks = 0;
+      for (let d = 1; d <= 7; d++) {
+        const arr = state.dayBlocks[d] || [false,false,false,false,false];
+        doneBlocks += arr.filter(Boolean).length;
+      }
+      document.getElementById("top-week-pct").textContent = Math.round((doneBlocks / totalBlocks) * 100) + "%";
+      const all = getAllFlashcards();
+      const dueCount = dueCards().length;
+      document.getElementById("top-due-count").textContent = dueCount;
+    }
+
+    /* ==========================================================================
+       10. NAVIGATION & CHROME
+       ========================================================================== */
+    function switchTab(id) { if (id === "teacher") renderTeacherTab();
+      state.activeTab = id;
+      saveState();
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      const el = document.getElementById("tab-" + id);
+      if (el) el.classList.add("active");
+      renderNavs();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderChrome() {
+      document.getElementById("brand-sub").textContent = L("ภาษาสเปนเอาตัวรอด • 10 คำ/วัน", "Español supervivencia • 10/día");
+      document.getElementById("lbl-w1").textContent = L("สัปดาห์ 1", "Sem 1");
+      document.getElementById("lbl-due").textContent = L("รอทบทวน", "Hoy");
+      document.getElementById("lang-toggle-btn").textContent = state.lang === "th" ? "🇪🇸 Ver en Español" : "🇹🇭 กลับเป็นภาษาไทย";
+      const nameInp = document.getElementById("student-name-input");
+      if (nameInp) nameInp.value = state.studentName;
+
+      document.getElementById("app-footer").innerHTML = `
+        <p>¡Hola España! A1 • ${L("ใช้งานออฟไลน์ 100% • ระบบ SRS 1-3-7-14 วัน", "100% offline • SRS real 1-3-7-14 días")}</p><div style="margin-top:6px"><button class="btn btn-soft btn-sm" onclick="exportProgress()">💾 ${L("สำรองข้อมูล","Guardar copia")}</button> <label class="btn btn-soft btn-sm" style="cursor:pointer">📂 ${L("โหลดข้อมูล","Cargar copia")}<input type="file" accept=".json" style="display:none" onchange="importProgress(this)"></label></div>
+        <button style="margin-top:6px; color:var(--danger); text-decoration:underline; font-size:0.76rem;" onclick="document.getElementById('reset-modal').classList.add('open')">
+          ${L("รีเซ็ตความคืบหน้าทั้งหมด", "Reiniciar todo el progreso")}
+        </button>
+      `;
+
+      document.getElementById("reset-modal-card").innerHTML = `
+        <h3 style="color:var(--teal); margin-bottom:8px;">⚠️ ${L("รีเซ็ตความคืบหน้าทั้งหมด?", "¿Reiniciar todo el progreso?")}</h3>
+        <p style="font-size:0.86rem; color:var(--muted); margin-bottom:16px;">${L("ข้อมูลเช็กลิสต์และวันทบทวน SRS ทั้งหมดในเบราว์เซอร์นี้จะถูกลบ", "Se borrarán los días completados y las fechas de repaso SRS.")}</p>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button class="btn btn-soft btn-sm" onclick="document.getElementById('reset-modal').classList.remove('open')">${L("ยกเลิก", "Cancelar")}</button>
+          <button class="btn btn-danger btn-sm" onclick="confirmReset()">${L("ยืนยันการรีเซ็ต", "Sí, reiniciar")}</button>
+        </div>
+      `;
+      renderNavs();
+      renderTimerUI();
+    }
+
+    function renderNavs() {
+      const tabs = [
+        { id: "plan", ico: "🗺️", th: "ภาพรวม 4 สัปดาห์", es: "Plan 4 Semanas", m_th: "ภาพรวม", m_es: "Plan" },
+        { id: "daily", ico: "📅", th: "บทเรียนรายวัน (ส.1)", es: "Estudio Diario", m_th: "บทเรียน", m_es: "Diario" },
+        { id: "book", ico: "📖", th: "หนังสือเรียน", es: "Libro del alumno", m_th: "หนังสือ", m_es: "Libro" },
+        { id: "workbook", ico: "✏️", th: "แบบฝึกหัด", es: "Ejercicios", m_th: "ฝึก", m_es: "Ejerc." },
+        { id: "teacher", ico: "🧑‍🏫", th: "ครูประเมินผล", es: "Mi profesor", m_th: "ครู", m_es: "Profesor" },
+        { id: "flashcards", ico: "🃏", th: "แฟลชการ์ด SRS", es: "Flashcards SRS", m_th: "การ์ด SRS", m_es: "Tarjetas" },
+        { id: "exam", ico: "📝", th: "สอบสัปดาห์ 1", es: "Examen S1", m_th: "สอบ", m_es: "Examen" },
+        { id: "routine", ico: "⚡", th: "รูทีน 10 นาที", es: "Rutina 10 min", m_th: "รูทีน", m_es: "Rutina" }
+      ];
+      document.getElementById("desktop-nav").innerHTML = `<div class="sub-nav-inner">${
+        tabs.map(t => `<button class="${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')">${t.ico} ${state.lang === 'es' ? t.es : t.th}</button>`).join("")
+      }</div>`;
+      document.getElementById("mobile-nav").innerHTML = tabs.map(t =>
+        `<button class="${state.activeTab === t.id ? 'active' : ''}" onclick="switchTab('${t.id}')"><span class="ico">${t.ico}</span>${state.lang === 'es' ? t.m_es : t.m_th}</button>`
+      ).join("");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    function toggleHusband(id, btn) {
+      const el = document.getElementById(id);
+      const open = el.classList.toggle("open");
+      btn.querySelector("span:last-child").textContent = open ? "▼" : "▶";
+    }
+
+    /* ==========================================================================
+       11. TAB 1: PLAN DEL MES
+       ========================================================================== */
+    function renderPlanTab() {
+      document.getElementById("tab-plan").innerHTML = `
+        <h2 class="page-title">🗺️ ${L("แผนการเรียนภาษาสเปน 30 วัน (ระดับ A1 เอาตัวรอด)", "Plan Global de 30 Días (Español A1 Supervivencia)")}</h2>
+        <p class="page-sub">${L("เน้นจำได้จริงด้วยคำศัพท์ใหม่วันละ 10 คำ + ทบทวนซ้ำแบบ SRS (1-3-7-14 วัน) และโครงสร้างประโยคสำเร็จรูป", "10 palabras/frases nuevas al día + reciclaje constante + SRS real (1-3-7-14 días) y moldes de frases.")}</p>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:10px;">📚 ${L("ตารางแผนการเรียน 4 สัปดาห์", "Hoja de Ruta de las 4 Semanas")}</h3>
+          <div class="table-wrap">
+            <table class="plan-table">
+              <thead>
+                <tr>
+                  <th>${L("สัปดาห์", "Semana")}</th>
+                  <th>${L("หัวข้อหลัก", "Tema principal")}</th>
+                  <th>${L("เป้าหมายการสื่อสาร", "Objetivo comunicativo")}</th>
+                  <th>${L("คำศัพท์และไวยากรณ์สำคัญ", "Vocabulario y gramática clave")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="active-week">
+                  <td><span class="badge b-coral">🔓 ${L("สัปดาห์ที่ 1", "Semana 1")}</span></td>
+                  <td><strong>${L("ทักทาย บาร์ และในบ้าน", "Primer contacto, bar y casa")}</strong></td>
+                  <td>${L("ทักทาย แนะนำตัว ขอให้พูดช้าลง นับเลข 1-20 จ่ายเงินยูโร สั่งกาแฟ/เบียร์สด เช็กบิล และถามหาของในบ้าน", "Saludar, presentarse, pedir despacio, números 1-20, euros, pedir en bar, la cuenta y casa.")}</td>
+                  <td>${L("60 คำ/ประโยคหลัก (10/วัน) + 12 โครงสร้างประโยค + รู้จัก usted", "60 palabras/frases clave (10/día) + 12 moldes + reconocimiento de usted.")}</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-muted">🔒 ${L("สัปดาห์ที่ 2", "Semana 2")}</span></td>
+                  <td><strong>${L("ซูเปอร์มาร์เก็ตและอาหาร", "Supermercado y compras")}</strong></td>
+                  <td>${L("ซื้อของสด ถามปริมาณ เปรียบเทียบราคา และคุยเรื่องอาหาร", "Comprar en el súper, cantidades, precios y comidas.")}</td>
+                  <td>${L("อาหาร, ตัวเลข 20-100, Querer / Tener / Hay", "Comida, números 20-100, Querer / Tener / Hay.")}</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-muted">🔒 ${L("สัปดาห์ที่ 3", "Semana 3")}</span></td>
+                  <td><strong>${L("เมือง การเดินทาง และเพื่อนบ้าน", "Ciudad, transporte y vecinos")}</strong></td>
+                  <td>${L("ขึ้นรถไฟใต้ดิน/รถบัส ถามทาง บอกเวลา และคุยกับเพื่อนบ้าน", "Moverse en metro/bus, direcciones, horas y vecinos.")}</td>
+                  <td>${L("การเดินทาง, ทิศทาง (ซ้าย/ขวา), เวลา, วันในสัปดาห์", "Transporte, direcciones, horas, días de la semana.")}</td>
+                </tr>
+                <tr>
+                  <td><span class="badge b-muted">🔒 ${L("สัปดาห์ที่ 4", "Semana 4")}</span></td>
+                  <td><strong>${L("สุขภาพ เอกสาร และครอบครัวสามี", "Salud, trámites y familia")}</strong></td>
+                  <td>${L("ไปหาหมอ/ร้านขายยา ทำนัดหมาย และคุยในมื้ออาหารครอบครัว", "Ir al médico/farmacia, citas y comidas familiares.")}</td>
+                  <td>${L("Me duele / Puedo, ร้านขายยา, Voy a + กริยา", "Me duele / Puedo, farmacia, futuro con Voy a.")}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-coral btn-sm" onclick="switchTab('daily')">${L("เริ่มเรียนสัปดาห์ที่ 1 →", "Ir al Estudio Diario →")}</button>
+            <button class="btn btn-outline btn-sm" onclick="switchTab('routine')">⚡ ${L("ดูรูทีน 10 นาทีประจำวัน", "Ver Rutina de 10 min")}</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:4px;">🗣️ ${L("จุดเด่นการออกเสียง (ไทย / ญี่ปุ่น → สเปน)", "Guía rápida de pronunciación (TH / JP → ES)")}</h3>
+          <div class="pron-grid">
+            <div class="pron-card">
+              <div>
+                <h4>🌟 ${L("สระ 5 เสียงเหมือนญี่ปุ่นเป๊ะ", "5 vocales puras como en japonés")}</h4>
+                <p>${L("A (あ), E (え), I (い), O (お), U (う) ออกเสียงชัดคงที่เสมอ", "A (あ), E (え), I (い), O (お), U (う) nunca cambian.")}</p>
+              </div>
+              <div class="audio-btns"><button class="btn-aud btn-aud-1" onclick="speakES('A, E, I, O, U', 0.9)">🔊 ${L("ฟัง", "Oír")}</button></div>
+            </div>
+            <div class="pron-card">
+              <div>
+                <h4>🤫 ${L("H เงียบ & V = บ & Hablo = อาบโล", "H muda, V = B y Hablo = อาบโล")}</h4>
+                <p>${L("Hola = โอลา • Vale = บาเล • Hablo = อาบโล • Euros = เอวโรส", "Hola (オラ), Vale (バレ), Hablo (アブロ / อาบโล), Euros (エウロス).")}</p>
+              </div>
+              <div class="audio-btns">
+                <button class="btn-aud btn-aud-1" onclick="speakES('Hola, vale, hablo español, cinco euros', 1.0)">🔊 ${L("ปกติ", "Normal")}</button>
+                <button class="btn-aud btn-aud-07" onclick="speakES('Hola, vale, hablo español, cinco euros', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+              </div>
+            </div>
+            <div class="pron-card">
+              <div>
+                <h4>👅 ${L("R อ่อน (ญี่ปุ่น) & L ท้ายคำ", "R suave (JP) y L final")}</h4>
+                <p>${L("R เดี่ยว (marido, madre) = らりるれろ • L ท้ายคำ (español) ลิ้นแตะเพดานปาก ห้ามเป็น น!", "R suave = らりるれろ. L final (español) tocando el paladar, nunca como N.")}</p>
+              </div>
+              <div class="audio-btns">
+                <button class="btn-aud btn-aud-1" onclick="speakES('Marido, madre, español', 1.0)">🔊 ${L("ปกติ", "Normal")}</button>
+                <button class="btn-aud btn-aud-07" onclick="speakES('Marido, madre, español', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       12. TAB 2: DAILY STUDY (DAYS 1–7)
+       ========================================================================== */
+    function selectDay(dayNum) { state.currentDay = dayNum; saveState(); renderDailyTab(); }
+
+    function toggleBlockCheck(dayNum, idx) {
+      if (!state.dayBlocks[dayNum]) state.dayBlocks[dayNum] = [false,false,false,false,false];
+      state.dayBlocks[dayNum][idx] = !state.dayBlocks[dayNum][idx];
+      saveState();
+      renderDailyTab();
+      if (state.dayBlocks[dayNum].every(Boolean)) {
+        showToast(L(`🎉 เยี่ยมมาก! เรียนครบวันที่ ${dayNum} แล้ว!`, `🎉 ¡Genial! Día ${dayNum} completado.`));
+      }
+    }
+
+    function renderDailyTabBase() {
+      const container = document.getElementById("tab-daily");
+      const dayNum = state.currentDay;
+      const d = DAYS_DATA.find(x => x.day === dayNum);
+      const blocks = state.dayBlocks[dayNum] || [false,false,false,false,false];
+
+      const pillsHtml = DAYS_DATA.map(x => {
+        const b = state.dayBlocks[x.day] || [false,false,false,false,false];
+        const done = b.every(Boolean);
+        return `<button class="day-pill ${dayNum === x.day ? 'active' : ''} ${done ? 'done' : ''}" onclick="selectDay(${x.day})">${L("วันที่", "Día")} ${x.day} ${done ? '✓' : ''}</button>`;
+      }).join("");
+
+      const blockLabels = d.isReviewDay ? (state.lang === "es" ? ["1. Repaso SRS (30m)","2. Historia integradora (45m)","3. Caza de post-its (45m)","4. Práctica oral (45m)","5. Mini test + Examen (30m)"] : ["1. ทบทวน SRS (30 น.)","2. อ่านเรื่องราวรวม (45 น.)","3. ล่าโพสต์อิท (45 น.)","4. ฝึกพูด (45 น.)","5. มินิเทสต์ + สอบ (30 น.)"]) : state.lang === "es"
+        ? ["1. Repaso SRS (30m)", "2. 10 palabras + Gramática (45m)", "3. 2 Moldes + Audio (45m)", "4. 2 Diálogos + Oral (45m)", "5. Tarjetas / Mini Test (15m)"]
+        : ["1. ทบทวน SRS (30 น.)", "2. คำใหม่ 10 คำ + ไวยากรณ์ (45 น.)", "3. ฝึก 2 โครงสร้างประโยค (45 น.)", "4. บทสนทนาจำลอง (45 น.)", "5. ทบทวนแฟลชการ์ด (15 น.)"];
+
+      const recycledHtml = d.recycled && d.recycled.length ? `
+        <div style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
+          <div style="font-size:0.8rem; font-weight:800; color:var(--mint-dark);">♻️ ${L("คำศัพท์เก่าที่นำกลับมาใช้ซ้ำในบทสนทนาวันนี้:", "Vocabulario reciclado hoy en los diálogos:")}</div>
+          <div class="recycle-bar">
+            ${d.recycled.map(id => {
+              const v = VOCAB.find(x => x.id === id);
+              if (!v) return "";
+              return `<button class="recycle-chip" onclick="speakES('${escAttr(v.es)}', 0.95)">🔊 ${fmtName(v.es)} <span style="opacity:0.75; font-weight:500;">(${fmtName(v.th)})</span></button>`;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      const headerCard = `
+        <h2 class="page-title">📅 ${L("บทเรียนรายวัน — สัปดาห์ที่ 1 (วันละ 10 คำ)", "Estudio Diario — Semana 1 (10 elementos/día)")}</h2>
+        <div class="day-pills">${pillsHtml}</div>
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <span class="badge b-coral">${L("สัปดาห์ที่ 1 • วันที่", "Semana 1 • Día")} ${d.day}</span>
+              <h3 style="font-size:1.22rem; color:var(--teal); margin-top:4px;">${state.lang === 'es' ? d.title_es : d.title_th}</h3>
+            </div>
+            <span class="badge b-mint">${blocks.filter(Boolean).length} / 5 ${L("ช่วง", "bloques")}</span>
+          </div>
+          <div class="checklist-grid">
+            ${blockLabels.map((lbl, i) => `
+              <label class="chk-box ${blocks[i] ? 'checked' : ''}">
+                <input type="checkbox" ${blocks[i] ? 'checked' : ''} onchange="toggleBlockCheck(${d.day}, ${i})">
+                <span>${lbl}</span>
+              </label>
+            `).join("")}
+          </div>
+          ${recycledHtml}
+        </div>
+      `;
+
+      if (d.isReviewDay) {
+        container.innerHTML = `
+          ${headerCard}
+          <div class="card">
+            <div class="block-head">
+              <h3>📖 ${L("เรื่องสั้นรวมคำศัพท์ทั้งสัปดาห์ที่ 1", "Historia integradora de la Semana 1")}</h3>
+              <button class="btn btn-soft btn-sm" onclick="document.getElementById('day7-story').classList.toggle('hide-th')">👁️ ${L("ซ่อน/แสดงคำแปลไทย", "Ocultar/Ver tailandés")}</button>
+            </div>
+            <div id="day7-story">
+              ${d.story.map(line => `
+                <div class="dial-line">
+                  <div>
+                    <div class="dial-es">${fmtName(line.es)}</div>
+                    <div class="dial-th">🇹🇭 ${fmtName(line.th)}</div>
+                  </div>
+                  <div class="audio-btns">
+                    <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(line.es)}', 1.0)">🔊 ${L("ปกติ", "Normal")}</button>
+                    <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(line.es)}', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+            <button class="husband-toggle" style="margin-top:10px;" onclick="toggleHusband('hus-d7', this)">
+              <span>🤝 โหมดผู้ช่วย / Notas para el acompañante</span><span>▶</span>
+            </button>
+            <div id="hus-d7" class="husband-body">${d.husbandNote}</div>
+          </div>
+          <div class="card" style="text-align:center;">
+            <button class="btn btn-coral" onclick="switchTab('exam')">📝 ${L("ไปทำแบบทดสอบสัปดาห์ที่ 1 (20+5 คะแนน) →", "Ir al Examen Semanal (20+5 pts) →")}</button>
+          </div>
+        `;
+        return;
+      }
+
+      const dayVocab = VOCAB.filter(v => v.d === dayNum);
+
+      container.innerHTML = `
+        ${headerCard}
+
+        <!-- BLOCK 2: 10 NEW VOCAB + GRAMMAR + USTED -->
+        <div class="card">
+          <div class="block-head">
+            <h3>📚 ${L("คำศัพท์และประโยคใหม่ "+dayVocab.length+" คำ", dayVocab.length+" palabras y expresiones nuevas")}</h3>
+            <button class="btn btn-outline btn-sm" onclick="jumpToDayCards(${d.day})">🃏 ${L("ฝึกแฟลชการ์ดวันนี้", "Practicar tarjetas de hoy")}</button>
+          </div>
+          <div class="vocab-grid">
+            ${dayVocab.map(v => `
+              <div class="vocab-card">
+                <div>
+                  <div class="v-top">
+                    <div>
+                      <div class="v-es">${v.em} ${fmtName(v.es)}</div>
+                      <div class="v-stress">🎯 ${v.stress}</div>
+                      <div class="v-pron">${v.pr}</div>
+                    </div>
+                    <div class="audio-btns">
+                      <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(v.es)}', 1.0)">🔊</button>
+                      <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(v.es)}', 0.7)">🐢</button>
+                    </div>
+                  </div>
+                  <div class="v-mean" style="margin-top:6px;">🇹🇭 ${fmtName(v.th)}</div>
+                  <div class="v-en">🇬🇧 ${fmtName(v.en)}</div>
+                </div>
+                <div class="v-trick">🧠 <strong>${L("ทริคจำ", "Truco")}:</strong> ${state.lang === 'es' ? v.tr_es : v.tr_th}</div>
+                <div class="v-ex">
+                  <span>💬 ${fmtName(v.ex)}</span>
+                  <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(v.ex)}', 0.9)">🔊</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="grammar-box">
+            <h4>💡 ${state.lang === 'es' ? d.gTitle_es : d.gTitle_th}</h4>
+            <ul>${(state.lang === 'es' ? d.gPts_es : d.gPts_th).map(p => `<li>${p}</li>`).join("")}</ul>
+          </div>
+
+          ${d.ustedBox ? `
+            <div class="usted-box">
+              <h4>${state.lang === 'es' ? d.ustedBox.t_es : d.ustedBox.t_th}</h4>
+              <p style="font-size:0.84rem; margin-bottom:8px;">${state.lang === 'es' ? d.ustedBox.desc_es : d.ustedBox.desc_th}</p>
+              ${d.ustedBox.items.map(it => `
+                <div class="dial-line" style="margin-bottom:6px;">
+                  <div>
+                    <div class="dial-es">${it.es}</div>
+                    <div class="dial-th">🇹🇭 ${it.th}</div>
+                  </div>
+                  <div class="audio-btns">
+                    <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(it.es)}', 1.0)">🔊</button>
+                    <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(it.es)}', 0.7)">🐢</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+
+        <!-- BLOCK 3: 2 SUBSTITUTION MOLDS -->
+        <div class="card">
+          <div class="block-head">
+            <h3>🧩 ${L("2 โครงสร้างประโยคเปลี่ยนคำได้ (Moldes)", "2 Moldes para sustituir y crear muchas frases")}</h3>
+            <span class="badge b-amber">${L("แตะแต่ละประโยคเพื่อฟังและพูดตาม", "Toca cada frase para escuchar y repetir")}</span>
+          </div>
+          <div class="mold-grid">
+            ${d.molds.map(m => `
+              <div class="mold-card">
+                <div class="mold-head">${state.lang === 'es' ? m.head_es : m.head}</div>
+                <div class="mold-sub">${state.lang === 'es' ? m.sub_es : m.sub_th}</div>
+                ${m.exs.map(ex => `
+                  <button class="mold-ex-btn" onclick="speakES('${escAttr(ex.es)}', 0.95)">
+                    <div>
+                      <div style="font-weight:700; color:var(--teal);">${fmtName(ex.es)}</div>
+                      <div style="font-size:0.78rem; color:var(--muted);">🇹🇭 ${fmtName(ex.th)}</div>
+                    </div>
+                    <span class="btn-aud btn-aud-1">🔊</span>
+                  </button>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <!-- BLOCK 4: 2 DIALOGUES WITH RECYCLING -->
+        <div class="card">
+          <div class="block-head">
+            <h3>💬 ${L("บทสนทนาจำลอง 2 สถานการณ์ (ใช้คำเก่าซ้ำด้วย)", "2 Diálogos Reales (con reciclaje)")}</h3>
+            <button class="btn btn-soft btn-sm" onclick="document.getElementById('dials-wrap-${d.day}').classList.toggle('hide-th')">👁️ ${L("ซ่อน/แสดงคำแปลไทย", "Ocultar/Ver tailandés")}</button>
+          </div>
+          <div id="dials-wrap-${d.day}">
+            ${d.dialogues.map(dl => `
+              <div class="dialogue-box">
+                <h4 style="font-size:0.9rem; color:var(--teal); margin-bottom:8px;">🎬 ${state.lang === 'es' ? dl.t_es : dl.t_th}</h4>
+                ${dl.lines.map(l => `
+                  <div class="dial-line">
+                    <div>
+                      <div class="dial-speaker">${state.lang === 'es' ? l.sp_es : l.sp_th}</div>
+                      <div class="dial-es">${fmtName(l.es)}</div>
+                      <div class="dial-th">🇹🇭 ${fmtName(l.th)}</div>
+                    </div>
+                    <div class="audio-btns">
+                      <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(l.es)}', 1.0)">🔊 ${L("ปกติ", "Normal")}</button>
+                      <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(l.es)}', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            `).join("")}
+          </div>
+          <button class="husband-toggle" onclick="toggleHusband('hus-d${d.day}', this)">
+            <span>🤝 โหมดผู้ช่วย / Notas para el acompañante</span><span>▶</span>
+          </button>
+          <div id="hus-d${d.day}" class="husband-body">${d.husbandNote}</div>
+        </div>
+      `;
+    }
+
+    function jumpToDayCards(dayNum) {
+      fcStatus = "all";
+      fcDay = String(dayNum);
+      switchTab("flashcards");
+      buildQueue();
+    }
+
+    /* ==========================================================================
+       13. TAB 3: FLASHCARDS REAL SRS (1-3-7-14 DAYS + 3 DIRECTIONS + ANKI CSV)
+       ========================================================================== */
+    let fcStatus = "due";  // 'due' | 'all'
+    let fcDir = "all";     // 'all' | 'ES_TH' | 'TH_ES' | 'CLOZE'
+    let fcDay = "all";     // 'all' | '1'..'6'
+    let fcQueue = [];
+    let fcIdx = 0;
+    let fcFlipped = false;
+
+    function buildQueue() {
+      let list = getAllFlashcards();
+      if (fcStatus === "due") { const ok = new Set(dueCards().map(c => c.key)); list = list.filter(c => ok.has(c.key)); }
+      if (fcDir !== "all") list = list.filter(c => c.type === fcDir);
+      if (fcDay !== "all") list = list.filter(c => c.d === Number(fcDay));
+      fcQueue = list;
+      fcIdx = 0;
+      renderFlashcardsTab();
+    }
+
+    function setFCFilter(kind, val) {
+      if (kind === "status") fcStatus = val;
+      if (kind === "dir") fcDir = val;
+      if (kind === "day") fcDay = val;
+      buildQueue();
+    }
+
+    function renderFlashcardsTab() {
+      const container = document.getElementById("tab-flashcards");
+      const dueTotal = dueCards().length;
+
+      container.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <h2 class="page-title">🃏 ${L("แฟลชการ์ด SRS จริง (รอบ 1 → 3 → 7 → 14 วัน)", "Flashcards SRS Real (1 → 3 → 7 → 14 días)")}</h2>
+            <p class="page-sub" style="margin-bottom:0;">${L("ฝึกได้ทั้ง 3 แบบ: สเปน→ไทย, ไทย→สเปน (ฝึกพูด), และเติมคำในช่องว่าง (Cloze)", "3 modos: ES→TH (reconocimiento), TH→ES (producción) y Cloze (huecos).")}</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="exportAnkiCSV()">⬇️ ${L("ส่งออก CSV สำหรับ Anki", "Exportar CSV para Anki")}</button>
+        </div>
+
+        <div class="fc-filter-bar">
+          <div class="fc-filters">
+            <span class="fc-filter-lbl">${L("สถานะ", "Estado")}:</span>
+            <button class="btn ${fcStatus === 'due' ? 'btn-coral' : 'btn-soft'} btn-sm" onclick="setFCFilter('status','due')">🔥 ${L("ต้องทบทวนวันนี้", "Pendientes hoy")} (${dueTotal})</button>
+            <button class="btn ${fcStatus === 'all' ? 'btn-coral' : 'btn-soft'} btn-sm" onclick="setFCFilter('status','all')">${L("ทั้งหมด", "Todas")}</button>
+          </div>
+          <div class="fc-filters">
+            <span class="fc-filter-lbl">${L("รูปแบบ", "Dirección")}:</span>
+            <button class="btn ${fcDir === 'all' ? 'btn-teal' : 'btn-soft'} btn-sm" onclick="setFCFilter('dir','all')">${L("ทั้งหมด", "Todas")}</button>
+            <button class="btn ${fcDir === 'TH_ES' ? 'btn-teal' : 'btn-soft'} btn-sm" onclick="setFCFilter('dir','TH_ES')">🇹🇭→🇪🇸 ${L("ฝึกพูด", "Producción")}</button>
+            <button class="btn ${fcDir === 'ES_TH' ? 'btn-teal' : 'btn-soft'} btn-sm" onclick="setFCFilter('dir','ES_TH')">🇪🇸→🇹🇭 ${L("ฟัง/อ่าน", "Reconoc.")}</button>
+            <button class="btn ${fcDir === 'CLOZE' ? 'btn-teal' : 'btn-soft'} btn-sm" onclick="setFCFilter('dir','CLOZE')">✍️ Cloze</button>
+          </div>
+          <div class="fc-filters">
+            <span class="fc-filter-lbl">${L("วัน", "Día")}:</span>
+            <button class="btn ${fcDay === 'all' ? 'btn-mint' : 'btn-soft'} btn-sm" onclick="setFCFilter('day','all')">${L("ทุกวัน", "Todos")}</button>
+            ${[1,2,3,4,5,6].map(n => `<button class="btn ${fcDay === String(n) ? 'btn-mint' : 'btn-soft'} btn-sm" onclick="setFCFilter('day','${n}')">${L("ว.", "D")}${n}</button>`).join("")}
+          </div>
+        </div>
+
+        ${fcQueue.length === 0 ? `
+          <div class="card" style="text-align:center; padding:32px 18px;">
+            <div style="font-size:2.6rem; margin-bottom:8px;">🎉</div>
+            <h3 style="color:var(--teal); margin-bottom:6px;">${L("ทบทวนครบหมดแล้วสำหรับวันนี้!", "¡Todo repasado por hoy!")}</h3>
+            <p style="font-size:0.86rem; color:var(--muted); margin-bottom:14px;">${L("ระบบจะนำการ์ดกลับมาให้ทบทวนอัตโนมัติเมื่อถึงกำหนดวัน (1-3-7-14 วัน)", "Las tarjetas volverán automáticamente cuando toque su fecha de revisión.")}</p>
+            <button class="btn btn-soft btn-sm" onclick="setFCFilter('status','all')">${L("ดูการ์ดทั้งหมด", "Ver todas las tarjetas")}</button>
+          </div>
+        ` : `
+          <div style="text-align:center; font-size:0.84rem; color:var(--muted); margin-bottom:10px;" id="fc-counter"></div>
+          <div class="fc-stage">
+            <div class="fc-card" id="fc-card" onclick="flipCard()">
+              <div class="fc-face fc-front" id="fc-front"></div>
+              <div class="fc-face fc-back" id="fc-back"></div>
+            </div>
+          </div>
+          <div class="srs-row" id="srs-row" style="opacity:0.4; pointer-events:none;">
+            <button class="btn srs-btn-again btn-sm" onclick="rateCard('again')">😓 ${L("ลืมแล้ว", "Otra vez")}<br><small>${L("รอบนี้", "Ahora")}</small></button>
+            <button class="btn srs-btn-hard btn-sm" onclick="rateCard('hard')">😬 ${L("ยาก", "Difícil")}<br><small>${L("1 วัน", "1 día")}</small></button>
+            <button class="btn srs-btn-good btn-sm" onclick="rateCard('good')">🙂 ${L("ดี", "Bien")}<br><small id="lbl-good-int">1→3→7→14</small></button>
+            <button class="btn srs-btn-easy btn-sm" onclick="rateCard('easy')">🌟 ${L("ง่าย", "Fácil")}<br><small id="lbl-easy-int">3→7→14</small></button>
+          </div>
+          <div style="display:flex; justify-content:center; gap:10px;">
+            <button class="btn btn-soft btn-sm" onclick="prevCard()">← ${L("ก่อนหน้า", "Anterior")}</button>
+            <button class="btn btn-soft btn-sm" onclick="nextCard()">${L("ถัดไป", "Siguiente")} →</button>
+          </div>
+        `}
+      `;
+      if (fcQueue.length > 0) renderCardFaces();
+    }
+
+    function nextInterval(curr, rating) {
+      if (rating === "again") return 0;
+      if (rating === "hard") return 1;
+      if (rating === "good") {
+        if (!curr || curr < 1) return 1;
+        if (curr === 1) return 3;
+        if (curr === 3) return 7;
+        return 14;
+      }
+      if (rating === "easy") {
+        if (!curr || curr < 3) return 3;
+        if (curr === 3) return 7;
+        return 14;
+      }
+      return 1;
+    }
+
+    function renderCardFaces() {
+      const cardEl = document.getElementById("fc-card");
+      if (!cardEl || !fcQueue[fcIdx]) return;
+      cardEl.classList.remove("flipped");
+      fcFlipped = false;
+      const srsRow = document.getElementById("srs-row");
+      srsRow.style.opacity = "0.4";
+      srsRow.style.pointerEvents = "none";
+
+      const c = fcQueue[fcIdx];
+      const rec = state.srs[c.key] || { interval: 0, reps: 0, nextReviewDate: null };
+      const goodDays = nextInterval(rec.interval, "good");
+      const easyDays = nextInterval(rec.interval, "easy");
+      document.getElementById("lbl-good-int").textContent = `${goodDays} ${L("วัน", "d")}`;
+      document.getElementById("lbl-easy-int").textContent = `${easyDays} ${L("วัน", "d")}`;
+
+      const typeBadge = c.type === "TH_ES" ? `<span class="badge b-coral">🇹🇭→🇪🇸</span>` :
+                        c.type === "ES_TH" ? `<span class="badge b-teal">🇪🇸→🇹🇭</span>` :
+                        `<span class="badge b-amber">✍️ Cloze</span>`;
+      const intBadge = rec.interval ? `<span class="badge b-mint">${rec.interval}${L("ว.", "d")}</span>` : `<span class="badge b-muted">${L("ใหม่", "Nueva")}</span>`;
+
+      document.getElementById("fc-counter").textContent = `${L("การ์ดที่", "Tarjeta")} ${fcIdx + 1} / ${fcQueue.length} (${L("วันที่", "Día")} ${c.d})`;
+
+      const front = document.getElementById("fc-front");
+      const back = document.getElementById("fc-back");
+
+      if (c.type === "TH_ES") {
+        const v = c.item;
+        front.innerHTML = `
+          <span class="fc-top-l">${L("ฝึกพูดเป็นภาษาสเปนก่อนพลิก", "Di la frase en español antes de voltear")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-emoji">${v.em}</div>
+          <div class="fc-big">🇹🇭 ${fmtName(v.th)}</div>
+          <div class="fc-sub">🇬🇧 ${fmtName(v.en)}</div>
+          <button class="btn btn-soft btn-sm" onclick="toggleHint(event)">💡 ${L("ดูคำใบ้", "Ver pista")}</button>
+          <div id="fc-hint-box" class="fc-hint-box">${fmtName(v.es).slice(0,3)}... • ${state.lang === 'es' ? v.tr_es : v.tr_th}</div>
+        `;
+        back.innerHTML = `
+          <span class="fc-top-l">${L("เฉลยภาษาสเปน", "Respuesta en español")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-big" style="color:var(--coral);">${fmtName(v.es)}</div>
+          <div class="v-stress">🎯 ${v.stress}</div>
+          <div class="v-pron" style="margin-bottom:10px;">${v.pr}</div>
+          <div class="audio-btns" style="margin-bottom:10px;">
+            <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(v.es)}', 1.0, event)">🔊 ${L("ปกติ", "Normal")}</button>
+            <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(v.es)}', 0.7, event)">🐢 ${L("ช้า", "Lento")}</button>
+          </div>
+          <div style="background:var(--bg); padding:7px 12px; border-radius:10px; font-size:0.84rem;">💬 ${fmtName(v.ex)}</div>
+        `;
+      } else if (c.type === "ES_TH") {
+        const v = c.item;
+        front.innerHTML = `
+          <span class="fc-top-l">${L("ฟัง/อ่านแล้วนึกความหมายไทย", "Reconocimiento: ¿qué significa?")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-big" style="color:var(--coral);">${fmtName(v.es)}</div>
+          <div class="audio-btns" style="margin-bottom:10px;">
+            <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(v.es)}', 1.0, event)">🔊 ${L("ฟังปกติ", "Normal")}</button>
+            <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(v.es)}', 0.7, event)">🐢 ${L("ฟังช้า", "Lento")}</button>
+          </div>
+          <div style="font-size:0.78rem; color:var(--muted);">👆 ${L("แตะการ์ดเพื่อดูคำแปล", "Toca para ver el significado")}</div>
+        `;
+        back.innerHTML = `
+          <span class="fc-top-l">${L("ความหมายและวิธีอ่าน", "Significado y pronunciación")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-emoji">${v.em}</div>
+          <div class="fc-big">🇹🇭 ${fmtName(v.th)}</div>
+          <div class="fc-sub">🇬🇧 ${fmtName(v.en)}</div>
+          <div class="v-pron" style="margin-bottom:8px;">${v.pr}</div>
+          <div style="background:var(--bg); padding:7px 12px; border-radius:10px; font-size:0.84rem;">💬 ${fmtName(v.ex)}</div>
+        `;
+      } else {
+        const cl = c.item;
+        front.innerHTML = `
+          <span class="fc-top-l">${L("เติมคำในช่องว่างให้ถูกต้อง", "Completa el hueco (Cloze)")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-big">${fmtName(cl.prompt)}</div>
+          <div class="fc-sub">🇹🇭 ${fmtName(cl.th)}</div>
+          <div style="font-size:0.78rem; color:var(--muted);">👆 ${L("พูดคำที่หายไปดังๆ แล้วแตะดูเฉลย", "Di la palabra que falta y voltea")}</div>
+        `;
+        back.innerHTML = `
+          <span class="fc-top-l">${L("เฉลย Cloze", "Respuesta Cloze")}</span>
+          <span class="fc-top-r">${typeBadge}${intBadge}</span>
+          <div class="fc-big" style="color:var(--coral);">${cl.ans}</div>
+          <div class="v-pron" style="margin-bottom:8px;">${cl.pr}</div>
+          <div style="font-weight:700; color:var(--teal); margin-bottom:10px;">${fmtName(cl.full)}</div>
+          <div class="audio-btns">
+            <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(cl.full)}', 1.0, event)">🔊 ${L("ปกติ", "Normal")}</button>
+            <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(cl.full)}', 0.7, event)">🐢 ${L("ช้า", "Lento")}</button>
+          </div>
+        `;
+      }
+    }
+
+    function toggleHint(ev) { ev.stopPropagation(); document.getElementById("fc-hint-box").classList.toggle("show"); }
+    function flipCard() {
+      fcFlipped = !fcFlipped;
+      document.getElementById("fc-card").classList.toggle("flipped", fcFlipped);
+      if (fcFlipped) {
+        const r = document.getElementById("srs-row");
+        r.style.opacity = "1";
+        r.style.pointerEvents = "auto";
+      }
+    }
+
+    function rateCard(rating) {
+      const c = fcQueue[fcIdx];
+      const prev = state.srs[c.key] || { interval: 0, reps: 0 };
+      const newInt = nextInterval(prev.interval, rating);
+      state.srs[c.key] = {
+        interval: newInt,
+        reps: rating === "again" ? 0 : (prev.reps || 0) + 1,
+        nextReviewDate: rating === "again" ? todayISO() : addDaysISO(newInt),
+        first: prev.first || todayISO()
+      };
+      saveState();
+
+      if (rating === "again") {
+        fcQueue.splice(Math.min(fcIdx + 3, fcQueue.length), 0, c);
+        showToast(L("😓 จะกลับมาให้ทบทวนอีกใน 3 การ์ดข้างหน้า", "😓 Volverá a salir en 3 tarjetas."));
+        fcIdx++;
+      } else {
+        showToast(L(`✅ นัดทบทวนครั้งต่อไปในอีก ${newInt} วัน`, `✅ Próxima revisión en ${newInt} día(s).`));
+        if (fcStatus === "due") {
+          fcQueue.splice(fcIdx, 1);
+          if (fcIdx >= fcQueue.length) fcIdx = 0;
+        } else {
+          fcIdx = (fcIdx + 1) % fcQueue.length;
+        }
+      }
+      renderFlashcardsTab();
+    }
+
+    function nextCard() { if (!fcQueue.length) return; fcIdx = (fcIdx + 1) % fcQueue.length; renderCardFaces(); }
+    function prevCard() { if (!fcQueue.length) return; fcIdx = (fcIdx - 1 + fcQueue.length) % fcQueue.length; renderCardFaces(); }
+
+    function exportAnkiCSV() {
+      const head = ["Front", "Back", "Pronunciation", "Type", "Tags"];
+      const rows = [];
+      VOCAB.forEach(v => {
+        rows.push([fmtName(v.es), `${fmtName(v.th)} (${fmtName(v.en)}) — ${fmtName(v.ex)}`, `${v.pr} [${v.stress}]`, "ES->TH", `semana1_dia${v.d} ES_TH`]);
+        rows.push([`${v.em} ${fmtName(v.th)} (${fmtName(v.en)})`, `${fmtName(v.es)} — ${fmtName(v.ex)}`, `${v.pr} [${v.stress}]`, "TH->ES", `semana1_dia${v.d} TH_ES`]);
+      });
+      CLOZE_CARDS.forEach(cl => {
+        rows.push([`${fmtName(cl.prompt)} [${fmtName(cl.th)}]`, `${cl.ans} → ${fmtName(cl.full)}`, cl.pr, "Cloze", `semana1_dia${cl.d} CLOZE`]);
+      });
+      const csv = [head, ...rows].map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hola_espana_semana1_anki.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(L("⬇️ ดาวน์โหลดไฟล์ Anki CSV (ES→TH, TH→ES, Cloze) เรียบร้อย!", "⬇️ CSV para Anki descargado (ES→TH, TH→ES y Cloze)."));
+    }
+
+    /* ==========================================================================
+       14. TAB 4: EXAMEN SEMANAL (20 + 5 ORAL MEDIARECORDER)
+       ========================================================================== */
+    let exAns = { p1: {}, p2: {}, p3: {} };
+    let mediaRec = null, recChunks = [], activeRecId = null, recBlobs = {};
+
+    function renderExamTab() {
+      document.getElementById("tab-exam").innerHTML = `
+        <h2 class="page-title">📝 ${L("แบบทดสอบวัดผลสัปดาห์ที่ 1 (20 + 5 คะแนน)", "Examen Oficial Semana 1 (20 + 5 pts)")}</h2>
+        <p class="page-sub">${L("อัปเดตตามคำศัพท์ 60 คำใหม่ พร้อมระบบอัดเสียงพูดเทียบกับเจ้าของภาษา เกณฑ์ผ่าน 20/25 คะแนน", "Actualizado al vocabulario de 60 palabras + grabadora de voz. Criterio para pasar: 20/25.")}</p>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:10px;">🎧 ${L("ส่วนที่ 1: การฟัง (6 คะแนน)", "Parte 1: Comprensión auditiva (6 pts)")}</h3>
+          ${EXAM_DATA.p1.map((q, i) => `
+            <div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
+                <strong>${L("ข้อ", "Pregunta")} ${i+1}:</strong>
+                <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(q.audio)}', 0.95)">🔊 ${L("ฟัง", "Oír")}</button>
+                <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(q.audio)}', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+              </div>
+              ${(state.lang === 'es' ? q.opts_es : q.opts_th).map((o, oi) => `
+                <button class="opt-btn ${exAns.p1[i] === oi ? 'selected' : ''}" data-ex="p1-${i}" onclick="pickExam('p1',${i},${oi},this)">${fmtName(o)}</button>
+              `).join("")}
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:10px;">📖 ${L("ส่วนที่ 2: คำศัพท์และวัฒนธรรมสเปน (8 คะแนน)", "Parte 2: Vocabulario y uso en España (8 pts)")}</h3>
+          ${EXAM_DATA.p2.map((q, i) => {
+            const opts = q.opts || (state.lang === 'es' ? q.opts_es : q.opts_th);
+            return `
+              <div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+                <div style="font-weight:700; margin-bottom:7px;">${i+1}. ${state.lang === 'es' ? q.q_es : q.q_th}</div>
+                ${opts.map((o, oi) => `<button class="opt-btn ${exAns.p2[i] === oi ? 'selected' : ''}" data-ex="p2-${i}" onclick="pickExam('p2',${i},${oi},this)">${o}</button>`).join("")}
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:10px;">✍️ ${L("ส่วนที่ 3: เติมคำในช่องว่าง (6 คะแนน)", "Parte 3: Huecos / Cloze (6 pts)")}</h3>
+          ${EXAM_DATA.p3.map((q, i) => `
+            <div style="margin-bottom:14px; padding-bottom:10px; border-bottom:1px solid var(--border);">
+              <div style="font-weight:700; margin-bottom:7px;">${i+1}. ${fmtName(state.lang === 'es' ? q.q_es : q.q_th)}</div>
+              ${q.opts.map((o, oi) => `<button class="opt-btn ${exAns.p3[i] === oi ? 'selected' : ''}" data-ex="p3-${i}" onclick="pickExam('p3',${i},${oi},this)">${o}</button>`).join("")}
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:4px;">🎙️ ${L("ส่วนที่ 4: สอบพูดและอัดเสียงเทียบกับเสียงต้นแบบ (5 คะแนน)", "Parte 4: Producción oral grabada (5 pts)")}</h3>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:12px;">
+            ${L("กดอัดเสียงพูดภาษาสเปน แล้วกดฟังเสียงตัวเองเทียบกับเสียงต้นแบบ (🔊) จากนั้นติ๊กถูกข้อที่พูดได้คล่อง",
+                "Graba tu voz con el micrófono, escúchate y compáralo con el audio modelo (🔊). Marca cada frase lograda.")}
+          </p>
+          ${EXAM_DATA.oral.map(o => `
+            <div class="rec-item">
+              <div style="font-weight:700; color:var(--teal); font-size:0.9rem;">${state.lang === 'es' ? o.prompt_es : o.prompt_th}</div>
+              <div style="font-size:0.8rem; color:var(--muted); margin-top:2px;">💬 ${L("ต้นแบบ", "Modelo")}: <em>${fmtName(o.model)}</em></div>
+              <div class="rec-controls">
+                <button class="btn-aud btn-aud-1" onclick="speakES('${escAttr(o.model)}', 0.95)">🔊 ${L("ฟังต้นแบบ", "Modelo")}</button>
+                <button class="btn-aud btn-aud-07" onclick="speakES('${escAttr(o.model)}', 0.7)">🐢 ${L("ช้า", "Lento")}</button>
+                <button class="btn btn-coral btn-sm" id="rec-btn-${o.id}" onclick="toggleRecording('${o.id}')">🎙️ ${L("อัดเสียง", "Grabar")}</button>
+                <div id="rec-player-${o.id}">${recBlobs[o.id] ? `<audio controls src="${recBlobs[o.id]}" style="height:32px; max-width:220px;"></audio>` : ""}</div>
+              </div>
+              <label class="chk-box" style="margin-top:8px; padding:7px 10px;">
+                <input type="checkbox" class="rp-chk">
+                <span>${L("ฉันพูดประโยคนี้ได้ชัดและเข้าใจได้ (+1 คะแนน)", "Pronunciación clara y comprensible (+1 punto)")}</span>
+              </label>
+            </div>
+          `).join("")}
+        </div>
+
+        <button class="btn btn-coral" style="width:100%; padding:14px; font-size:1rem;" onclick="gradeExam()">✅ ${L("ตรวจข้อสอบและคำนวณคะแนน", "Corregir examen y calcular nota")}</button>
+        <div id="exam-result"></div>
+      `;
+    }
+
+    async function toggleRecording(id) {
+      if (mediaRec && mediaRec.state === "recording") {
+        mediaRec.stop();
+        return;
+      }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+        showToast(L("⚠️ เบราว์เซอร์นี้ไม่รองรับการอัดเสียง (ลองใช้ Chrome/Safari)", "⚠️ Micrófono no soportado en este navegador."));
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        activeRecId = id;
+        recChunks = [];
+        mediaRec = new MediaRecorder(stream);
+        const btn = document.getElementById("rec-btn-" + id);
+        if (btn) {
+          btn.classList.remove("btn-coral");
+          btn.classList.add("btn-danger");
+          btn.innerHTML = `<span class="rec-dot"></span> ${L("หยุดอัด", "Detener")}`;
+        }
+        mediaRec.ondataavailable = e => { if (e.data && e.data.size > 0) recChunks.push(e.data); };
+        mediaRec.onstop = () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(recChunks, { type: "audio/webm" });
+          const url = URL.createObjectURL(blob);
+          recBlobs[activeRecId] = url;
+          const p = document.getElementById("rec-player-" + activeRecId);
+          if (p) p.innerHTML = `<audio controls src="${url}" style="height:32px; max-width:220px;"></audio>`;
+          const b = document.getElementById("rec-btn-" + activeRecId);
+          if (b) {
+            b.classList.remove("btn-danger");
+            b.classList.add("btn-coral");
+            b.innerHTML = `🎙️ ${L("อัดใหม่", "Grabar otra vez")}`;
+          }
+          showToast(L("🎧 อัดเสียงเสร็จแล้ว! กดฟังเพื่อเทียบกับเสียงต้นแบบได้เลย", "🎧 Grabación lista. Escúchala y compárala."));
+        };
+        mediaRec.start();
+      } catch (err) {
+        showToast(L("⚠️ ไม่สามารถเข้าถึงไมโครโฟนได้ (กรุณาอนุญาตการใช้ไมค์)", "⚠️ Permiso de micrófono denegado o no disponible."));
+      }
+    }
+
+    function pickExam(part, qi, oi, btn) {
+      exAns[part][qi] = oi;
+      document.querySelectorAll(`[data-ex="${part}-${qi}"]`).forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+    }
+
+    function gradeExam() {
+      let s1 = 0, s2 = 0, s3 = 0, missed = [];
+      EXAM_DATA.p1.forEach((q, i) => {
+        const ch = exAns.p1[i];
+        document.querySelectorAll(`[data-ex="p1-${i}"]`).forEach((b, oi) => {
+          b.classList.remove("correct", "wrong");
+          if (oi === q.ans) b.classList.add("correct");
+          else if (oi === ch) b.classList.add("wrong");
+        });
+        if (ch === q.ans) s1++; else missed.push(`${L("การฟัง ข้อ", "Escucha P.")} ${i+1}: "${fmtName(q.audio)}"`);
+      });
+      EXAM_DATA.p2.forEach((q, i) => {
+        const ch = exAns.p2[i];
+        const opts = q.opts || (state.lang === 'es' ? q.opts_es : q.opts_th);
+        document.querySelectorAll(`[data-ex="p2-${i}"]`).forEach((b, oi) => {
+          b.classList.remove("correct", "wrong");
+          if (oi === q.ans) b.classList.add("correct");
+          else if (oi === ch) b.classList.add("wrong");
+        });
+        if (ch === q.ans) s2++; else missed.push(`${L("คำศัพท์ ข้อ", "Vocab P.")} ${i+1}: "${opts[q.ans]}"`);
+      });
+      EXAM_DATA.p3.forEach((q, i) => {
+        const ch = exAns.p3[i];
+        document.querySelectorAll(`[data-ex="p3-${i}"]`).forEach((b, oi) => {
+          b.classList.remove("correct", "wrong");
+          if (oi === q.ans) b.classList.add("correct");
+          else if (oi === ch) b.classList.add("wrong");
+        });
+        if (ch === q.ans) s3++; else missed.push(`Cloze ${i+1}: "${q.opts[q.ans]}"`);
+      });
+
+      const rp = document.querySelectorAll(".rp-chk:checked").length;
+      const total25 = s1 + s2 + s3 + rp;
+      const pass = total25 >= 20;
+      state.examScore = total25;
+      saveState();
+
+      const box = document.getElementById("exam-result");
+      box.innerHTML = `
+        <div class="card" style="margin-top:16px; border:2px solid ${pass ? 'var(--mint)' : 'var(--amber)'}; background:${pass ? 'var(--mint-light)' : 'var(--amber-light)'};">
+          <div style="text-align:center;">
+            <div style="font-size:2.4rem;">${pass ? '🏆' : '💪'}</div>
+            <h3 style="color:var(--teal); margin:4px 0;">${L("คะแนนรวม", "Puntuación total")}: ${total25} / 25</h3>
+            <p style="font-size:0.84rem; color:var(--muted); margin-bottom:8px;">
+              ${L("การฟัง", "Escucha")} ${s1}/6 • ${L("คำศัพท์", "Vocab")} ${s2}/8 • Cloze ${s3}/6 • ${L("พูด", "Oral")} ${rp}/5
+            </p>
+            <p style="font-weight:800; font-size:1rem; color:${pass ? 'var(--mint-dark)' : 'var(--amber-dark)'};">
+              ${pass
+                ? L("🎉 ผ่านฉลุย! พร้อมไปสัปดาห์ที่ 2 แล้วค่ะ", "🎉 ¡Aprobado! Listos para la Semana 2.")
+                : L("📚 ทบทวนจุดที่ผิดเพิ่มอีก 1 วันก่อนไปต่อนะคะ (เกณฑ์ผ่าน 20/25)", "📚 Repasad 1 día extra antes de avanzar (criterio: 20/25).")}
+            </p>
+          </div>
+          ${missed.length ? `
+            <div style="margin-top:14px; background:#fff; padding:12px; border-radius:10px; font-size:0.84rem;">
+              <strong style="color:var(--danger);">📌 ${L("จุดที่ควรกลับไปทบทวน", "Puntos a repasar")} (${missed.length}):</strong>
+              <ul style="padding-left:18px; margin-top:6px;">${missed.map(m => `<li>${m}</li>`).join("")}</ul>
+            </div>
+          ` : ''}
+        </div>
+      `;
+      box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    /* ==========================================================================
+       15. TAB 5: NEW TAB "RUTINA DIARIA DE 10 MINUTOS"
+       ========================================================================== */
+    function togglePostit(id) {
+      state.postits[id] = !state.postits[id];
+      saveState();
+      renderRoutineTab();
+    }
+
+    function renderRoutineTab() {
+      const doneCount = POSTIT_ITEMS.filter(p => state.postits[p.id]).length;
+      document.getElementById("tab-routine").innerHTML = `
+        <h2 class="page-title">⚡ ${L("รูทีน 10 นาทีประจำวัน (แก้ปัญหาขี้ลืมแบบได้ผลจริง)", "Rutina diaria de 10 minutos (antídoto contra el olvido)")}</h2>
+        <p class="page-sub">${L("วันไหนเหนื่อยหรือยุ่งมาก ขอแค่ทำ 3 ข้อนี้อย่างสม่ำเสมอ สมองจะไม่ลืมสิ่งที่เรียนไปแล้ว", "Incluso los días con poco tiempo, estos 3 hábitos mantienen vivo todo lo aprendido.")}</p>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:6px;">1️⃣ ${L("ทบทวน Anki / แฟลชการ์ด SRS วันละ 10 นาที (ตอนเช้า)", "10 minutos de Anki / Flashcards SRS (por la mañana)")}</h3>
+          <p style="font-size:0.88rem; margin-bottom:10px;">
+            ${L("เปิดแท็บ <strong>แฟลชการ์ด SRS</strong> แล้วกดตัวกรอง <em>🔥 ต้องทบทวนวันนี้</em> พูดคำตอบออกเสียงดังๆ ก่อนพลิกการ์ดเสมอ ห้ามแค่อ่านในใจ!",
+                "Abre la pestaña <strong>Flashcards SRS</strong> con el filtro <em>🔥 Pendientes hoy</em>. Di siempre la respuesta en voz alta antes de voltear la tarjeta.")}
+          </p>
+          <button class="btn btn-coral btn-sm" onclick="switchTab('flashcards')">🃏 ${L("เปิดแฟลชการ์ดที่ต้องทบทวนวันนี้ →", "Ir a tarjetas pendientes de hoy →")}</button>
+        </div>
+
+        <div class="card">
+          <h3 style="color:var(--teal); margin-bottom:6px;">2️⃣ ${L("คุยภาษาสเปนง่ายๆ กับสามี 10–15 นาที (วางมือถือ!)", "Charla de 10–15 min en español con tu marido (¡sin móvil!)")}</h3>
+          <p style="font-size:0.88rem; margin-bottom:8px;">
+            ${L("เลือกเวลาเดิมทุกวัน (เช่น ตอนกินข้าวเย็นหรือดื่มกาแฟ) <strong>ห้ามจับมือถือ ห้ามเปิดแอปแปล</strong> ใช้เฉพาะคำศัพท์ง่ายๆ ระดับ A1 ที่เรียนไปแล้ว:",
+                "Elegid una hora fija al día (cena o café). <strong>Sin móvil y sin traductor</strong>, usando solo frases sencillas A1:")}
+          </p>
+          <ul style="padding-left:18px; font-size:0.86rem; color:var(--text);">
+            <li><em>Hola, ¿cómo estás hoy?</em></li>
+            <li><em>¿Qué quieres? ¿Agua o un café con leche?</em></li>
+            <li><em>¿Dónde está la llave / el agua?</em></li>
+            <li><em>¡Que aproveche! ¡Qué rico! Me gusta mucho.</em></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <h3 style="color:var(--teal);">3️⃣ ${L("ติดป้าย Post-it บนของจริงในบ้าน", "Etiquetas Post-it en objetos reales de casa")}</h3>
+            <span class="badge b-mint">${doneCount} / ${POSTIT_ITEMS.length} ${L("ติดแล้ว", "pegadas")}</span>
+          </div>
+          <p style="font-size:0.86rem; color:var(--muted);">
+            ${L("เขียนคำสเปนพร้อมคำนำหน้านาม (el / la) แปะไว้ที่ของจริง ทุกครั้งที่จับให้พูดออกเสียงดังๆ 1 ครั้ง ติ๊กช่องด้านล่างเมื่อแปะแล้ว:",
+                "Escribe la palabra con su artículo (el / la) y pégala en el objeto. Cada vez que lo toque, que lo diga en voz alta:")}
+          </p>
+          <div class="postit-grid">
+            ${POSTIT_ITEMS.map(p => `
+              <label class="postit-card ${state.postits[p.id] ? 'done' : ''}">
+                <input type="checkbox" ${state.postits[p.id] ? 'checked' : ''} onchange="togglePostit('${p.id}')">
+                <div>
+                  <div style="font-weight:800; color:var(--teal);">${p.es}</div>
+                  <div style="font-size:0.78rem; color:var(--muted);">🇹🇭 ${p.th} (${p.pr})</div>
+                </div>
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    
+    let MT=null;
+    function shuf(a){return a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);}
+    function renderMiniTest(day){
+      const pool=VOCAB.filter(v=>v.d<=day),cur=pool.filter(v=>v.d===day),cl=CLOZE_CARDS.filter(c=>c.d<=day),qs=[];
+      shuf(cur.length?cur:pool).slice(0,2).forEach(t=>{const o=shuf([t,...shuf(pool.filter(v=>v!==t)).slice(0,2)]);qs.push({k:"listen",say:t.es,opts:o.map(v=>fmtName(v.th)),ok:o.indexOf(t),done:null});});
+      const bs=shuf(pool.filter(v=>{const w=fmtName(v.ex).split(/\s+/);return w.length>=3&&w.length<=7&&!/—/.test(v.ex);}))[0];
+      if(bs)qs.push({k:"build",hint:fmtName(bs.th),say:fmtName(bs.ex),target:fmtName(bs.ex),words:shuf(fmtName(bs.ex).split(/\s+/)),used:[],done:null});
+      const cc=shuf(cl)[0];
+      if(cc){const o=shuf([cc.ans,...shuf(cl.filter(x=>x.ans!==cc.ans)).slice(0,2).map(x=>x.ans)]);qs.push({k:"fill",p:fmtName(cc.prompt),hint:fmtName(cc.th),say:fmtName(cc.full),opts:o,ok:o.indexOf(cc.ans),done:null});}
+      MT={day,lang:state.lang,qs};drawMT();
+    }
+    function mtPick(i,j){const q=MT.qs[i];if(q.done!==null)return;q.pick=j;q.done=(j===q.ok);drawMT();}
+    function mtWord(i,j){const q=MT.qs[i];if(q.done!==null||q.used.includes(j))return;q.used.push(j);if(q.used.length===q.words.length)q.done=q.used.map(k=>q.words[k]).join(" ")===q.target;drawMT();}
+    function mtUndo(i){const q=MT.qs[i];if(q.done!==null)return;q.used.pop();drawMT();}
+    function drawMT(){
+      const el=document.getElementById("mini-test");if(!el||!MT)return;trackNew(MT.qs,MT.day);
+      const st=(q,j)=>q.done===null?"":(j===q.ok?"background:#c9f2d9;":(j===q.pick?"background:#ffd6d6;":""));
+      const sp=t=>`<button class="btn btn-soft btn-sm" onclick="speakES('${escAttr(t)}',1)">🔊</button> <button class="btn btn-soft btn-sm" onclick="speakES('${escAttr(t)}',0.65)">🐢</button>`;
+      const body=MT.qs.map((q,i)=>{
+        if(q.k==="build"){const built=q.used.map(k=>q.words[k]).join(" ");
+          return `<div style="margin:12px 0"><b>🧩 ${L("เรียงประโยค","Ordena la frase")}</b>: ${q.hint} ${sp(q.say)}<div style="min-height:34px;margin:6px 0;padding:6px;border:1px dashed var(--border);border-radius:8px">${built||"…"}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${q.words.map((w,j)=>`<button class="btn btn-soft btn-sm" ${q.used.includes(j)||q.done!==null?"disabled":""} onclick="mtWord(${i},${j})">${w}</button>`).join("")}</div><button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="mtUndo(${i})">↩ ${L("ลบ","Borrar")}</button> ${q.done===null?"":(q.done?"✅":"❌ "+q.target)}</div>`;}
+        const title=q.k==="listen"?`🎧 ${L("ฟังแล้วเลือกความหมาย","Escucha y elige el significado")} ${sp(q.say)}`:`✍️ ${L("เติมคำ","Completa")}: ${q.p} ${sp(q.say)}<div style="font-weight:500;opacity:.8">${q.hint}</div>`;
+        return `<div style="margin:12px 0"><b>${title}</b><div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${q.opts.map((o,j)=>`<button class="btn btn-soft btn-sm" style="${st(q,j)}" onclick="mtPick(${i},${j})">${o}</button>`).join("")}</div></div>`;}).join("");
+      const dn=MT.qs.filter(q=>q.done!==null).length,gd=MT.qs.filter(q=>q.done===true).length;
+      el.innerHTML=`<div class="block-head"><h3>🎯 ${L("มินิเทสต์วันนี้ (สุ่มใหม่ทุกครั้ง)","Mini test de hoy (cambia cada vez)")}</h3><button class="btn btn-outline btn-sm" onclick="renderMiniTest(${MT.day})">🔄 ${L("ชุดใหม่","Nuevo mini test")}</button></div>${body}${dn===MT.qs.length?`<p><b>${gd}/${MT.qs.length}</b> ${gd===MT.qs.length?"🎉":L("ลองอีกชุดนะคะ","Prueba otro mini test")}</p>`:""}`;
+    }
+    function exportProgress(){const b=new Blob([JSON.stringify(state)],{type:"application/json"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="progreso_hola_espana_"+todayISO()+".json";document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u);showToast(L("💾 บันทึกไฟล์สำรองแล้ว","💾 Copia de seguridad descargada."));}
+    function importProgress(inp){const f=inp.files&&inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||typeof o!=="object"||!o.srs)throw 0;state={...state,...o};saveState();renderAll();showToast(L("✅ โหลดข้อมูลแล้ว","✅ Progreso cargado."));}catch(e){showToast(L("⚠️ ไฟล์ไม่ถูกต้อง","⚠️ Archivo no válido."));}};r.readAsText(f);}
+    function renderDailyTab(){renderDailyTabBase();const dn=state.currentDay,c=document.getElementById("tab-daily");if(!c)return;c.insertAdjacentHTML("beforeend",'<div class="card" id="mini-test"></div>');if(MT&&MT.day===dn&&MT.lang===state.lang)drawMT();else renderMiniTest(dn);}
+    
+    /* ===== LIBRO DEL ALUMNO + CUADERNO DE EJERCICIOS ===== */
+    const CANDO={1:["Saludo y me despido según la hora; pido perdón y doy las gracias.","ทักทายและลาตามช่วงเวลา ขอโทษและขอบคุณได้"],2:["Me presento, digo de dónde soy y hablo de mi familia.","แนะนำตัว บอกว่ามาจากไหน และพูดถึงครอบครัวได้"],3:["Pido que repitan o hablen más despacio y me despido.","ขอให้พูดซ้ำหรือช้าลง และบอกลาได้"],4:["Cuento hasta 20, entiendo precios en euros y digo mi edad.","นับถึง 20 เข้าใจราคาเป็นยูโร และบอกอายุได้"],5:["Pido un café o una caña, la cuenta y digo qué me gusta.","สั่งกาแฟหรือเบียร์ เก็บเงิน และบอกสิ่งที่ชอบได้"],6:["Pregunto dónde está algo y digo lo que necesito.","ถามว่าสิ่งของอยู่ที่ไหน และบอกสิ่งที่ต้องการได้"]};
+    let BKU=1,WB=null,wbU=1;
+    const spB=t=>`<button class="btn btn-soft btn-sm" onclick="speakES('${escAttr(t)}',1)">🔊</button> <button class="btn btn-soft btn-sm" onclick="speakES('${escAttr(t)}',0.65)">🐢</button>`;
+    function nz(t){return String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[¿?¡!.,;:«»—\-]/g,"").replace(/\s+/g," ").trim();}
+    function unitPills(fn,cur,all){return `<div class="day-pills">${[1,2,3,4,5,6].map(n=>`<button class="day-pill ${cur===n?"active":""}" onclick="${fn}(${n})">${L("บทที่","Unidad")} ${n}</button>`).join("")}${all?`<button class="day-pill ${cur==="all"?"active":""}" onclick="${fn}('all')">${L("ทั้งหมด","Todo")}</button>`:""}</div>`;}
+    function bkUnit(n){BKU=n;renderBookTab();}
+    function renderBookTab(){
+      const el=document.getElementById("tab-book");if(!el)return;
+      const d=DAYS_DATA.find(x=>x.day===BKU),vs=VOCAB.filter(v=>v.d===BKU),es=state.lang==="es";
+      el.innerHTML=`<h2 class="page-title">📖 ${L("หนังสือเรียน","Libro del alumno")}</h2>${unitPills("bkUnit",BKU,false)}
+      <div class="card"><h3>${es?d.title_es:d.title_th}</h3><p>🎯 <b>${L("เมื่อจบบทนี้ฉันทำได้","Al terminar puedo")}:</b> ${CANDO[BKU][es?0:1]}</p></div>
+      <div class="card"><h3>📚 ${L("คำศัพท์","Vocabulario")}</h3><div style="overflow-x:auto"><table class="plan-table"><tbody>${vs.map(v=>`<tr><td>${v.em}</td><td><b>${fmtName(v.es)}</b> ${spB(v.es)}<br><small>${v.pr}</small></td><td>${fmtName(v.th)}</td></tr>`).join("")}</tbody></table></div></div>
+      <div class="card"><h3>💡 ${es?d.gTitle_es:d.gTitle_th}</h3><ul style="padding-left:18px">${(es?d.gPts_es:d.gPts_th).map(p=>`<li style="margin:6px 0">${fmtName(p)}</li>`).join("")}</ul></div>
+      <div class="card"><h3>💬 ${L("บทสนทนา","Diálogos")}</h3>${d.dialogues.map(g=>`<p><b>${es?g.t_es:g.t_th}</b></p>${g.lines.map(l=>`<p style="margin:4px 0"><b>${es?l.sp_es:l.sp_th}:</b> ${fmtName(l.es)} ${spB(l.es)}<br><small style="opacity:.75">${fmtName(l.th)}</small></p>`).join("")}`).join("")}</div>
+      <button class="btn btn-coral" onclick="wbUnit(${BKU});switchTab('workbook')">✏️ ${L("ไปทำแบบฝึกหัดบทนี้","Hacer los ejercicios de esta unidad")}</button>`;
+    }
+    function wbUnit(u){wbU=u;wbNew(u);}
+    function wbNew(u){
+      const day=u==="all"?6:u,foc=VOCAB.filter(v=>u==="all"||v.d===u),pool=VOCAB.filter(v=>v.d<=day),cl=CLOZE_CARDS.filter(c=>c.d<=day),ex=[];
+      const F=()=>shuf(foc.length?foc:pool),T=F().filter(v=>!/\.\.\./.test(v.es));
+      const m=F().slice(0,5);ex.push({k:"match",items:m.map(v=>({es:fmtName(v.es),th:fmtName(v.th)})),right:shuf(m.map((v,i)=>i)),sel:null,got:[],err:0,done:null});
+      const t=F()[0],o=shuf([t,...shuf(pool.filter(v=>v!==t)).slice(0,2)]);ex.push({k:"listen",say:t.es,opts:o.map(v=>fmtName(v.th)),ok:o.indexOf(t),done:null});
+      const ds=shuf(pool.filter(v=>!/—/.test(v.ex)))[0];if(ds)ex.push({k:"dict",say:fmtName(ds.ex),ans:fmtName(ds.ex),done:null});
+      T.slice(0,2).forEach(v=>ex.push({k:"tr",em:v.em,th:fmtName(v.th),ans:fmtName(v.es),done:null}));
+      const cc=shuf(cl)[0];if(cc){const p=shuf([cc.ans,...shuf(cl.filter(x=>x.ans!==cc.ans)).slice(0,2).map(x=>x.ans)]);ex.push({k:"fill",p:fmtName(cc.prompt),hint:fmtName(cc.th),say:fmtName(cc.full),opts:p,ok:p.indexOf(cc.ans),done:null});}
+      const bs=shuf(pool.filter(v=>{const w=fmtName(v.ex).split(/\s+/);return w.length>=3&&w.length<=7&&!/—/.test(v.ex);}))[0];
+      if(bs)ex.push({k:"build",hint:fmtName(bs.th),say:fmtName(bs.ex),sep:" ",target:fmtName(bs.ex),words:shuf(fmtName(bs.ex).split(/\s+/)),used:[],done:null});
+      const dg=shuf(DAYS_DATA.filter(d=>d.day<=day&&d.dialogues).flatMap(d=>d.dialogues))[0];
+      if(dg){const it=dg.lines.map(l=>fmtName(l.es));ex.push({k:"dlg",hint:state.lang==="es"?dg.t_es:dg.t_th,sep:"|",target:it.join("|"),words:shuf(it.slice()),used:[],done:null});}
+      const sv=T[2]||T[0];if(sv)ex.push({k:"speak",th:fmtName(sv.th),say:fmtName(sv.es),show:false,done:null});
+      WB={u,lang:state.lang,ex};drawWB();
+    }
+    function renderWorkbookTab(){if(!WB||WB.lang!==state.lang)wbNew(wbU);else drawWB();}
+    function wbL(i,k){const q=WB.ex[i];if(q.done!==null||q.got.includes(k))return;q.sel=k;drawWB();}
+    function wbR(i,k){const q=WB.ex[i];if(q.done!==null||q.sel===null)return;if(q.sel===k)q.got.push(k);else q.err++;q.sel=null;if(q.got.length===q.items.length)q.done=q.err===0;drawWB();}
+    function wbPick(i,j){const q=WB.ex[i];if(q.done!==null)return;q.pick=j;q.done=(j===q.ok);drawWB();}
+    function wbWord(i,j){const q=WB.ex[i];if(q.done!==null||q.used.includes(j))return;q.used.push(j);if(q.used.length===q.words.length)q.done=q.used.map(k=>q.words[k]).join(q.sep)===q.target;drawWB();}
+    function wbUndo(i){const q=WB.ex[i];if(q.done!==null)return;q.used.pop();drawWB();}
+    function wbChk(i){const q=WB.ex[i],e=document.getElementById("wbi-"+i);q.typed=e.value;q.done=nz(e.value)===nz(q.ans);drawWB();}
+    function wbShow(i){WB.ex[i].show=true;drawWB();}
+    function wbSelf(i){WB.ex[i].done=true;drawWB();}
+    function drawWB(){
+      const el=document.getElementById("tab-workbook");if(!el||!WB)return;trackNew(WB.ex,WB.u);
+      WB.ex.forEach((q,i)=>{const e=document.getElementById("wbi-"+i);if(e&&q.done===null)q.typed=e.value;});
+      const st=(q,j)=>q.done===null?"":(j===q.ok?"background:#c9f2d9;":(j===q.pick?"background:#ffd6d6;":""));
+      const N={match:L("จับคู่","Relaciona"),listen:L("ฟังแล้วเลือกความหมาย","Escucha y elige el significado"),dict:L("ฟังแล้วเขียน","Dictado: escribe lo que oyes"),tr:L("เขียนเป็นภาษาสเปน","Escribe en español"),fill:L("เติมคำ","Completa"),build:L("เรียงประโยค","Ordena la frase"),dlg:L("เรียงบทสนทนา","Ordena el diálogo"),speak:L("ฝึกพูด","Habla en voz alta")};
+      const inp=(q,i)=>`<input id="wbi-${i}" value="${(q.typed||"").replace(/"/g,"&quot;")}" ${q.done!==null?"disabled":""} style="padding:8px;border:1px solid var(--border);border-radius:8px;min-width:200px" autocomplete="off"> <button class="btn btn-outline btn-sm" ${q.done!==null?"disabled":""} onclick="wbChk(${i})">${L("ตรวจ","Comprobar")}</button>`;
+      const chips=(q,i)=>`<div style="min-height:34px;margin:6px 0;padding:6px;border:1px dashed var(--border);border-radius:8px">${q.used.map(k=>q.words[k]).join(q.sep===" "?" ":" → ")||"…"}</div><div style="display:flex;gap:6px;flex-wrap:wrap">${q.words.map((w,j)=>`<button class="btn btn-soft btn-sm" ${q.used.includes(j)||q.done!==null?"disabled":""} onclick="wbWord(${i},${j})">${w}</button>`).join("")}</div><button class="btn btn-outline btn-sm" style="margin-top:6px" onclick="wbUndo(${i})">↩ ${L("ลบ","Borrar")}</button>`;
+      const opts=(q,i)=>`<div style="margin-top:6px;display:flex;gap:6px;flex-wrap:wrap">${q.opts.map((o,j)=>`<button class="btn btn-soft btn-sm" style="${st(q,j)}" onclick="wbPick(${i},${j})">${o}</button>`).join("")}</div>`;
+      const body=WB.ex.map((q,i)=>{let h="";
+        if(q.k==="match")h=`<div style="display:flex;gap:12px;margin-top:6px"><div style="flex:1;display:grid;gap:6px">${q.items.map((it,k)=>`<button class="btn btn-soft btn-sm" style="${q.got.includes(k)?"background:#c9f2d9;":(q.sel===k?"outline:2px solid var(--teal);":"")}" onclick="wbL(${i},${k})">${it.es}</button>`).join("")}</div><div style="flex:1;display:grid;gap:6px">${q.right.map(k=>`<button class="btn btn-soft btn-sm" style="${q.got.includes(k)?"background:#c9f2d9;":""}" onclick="wbR(${i},${k})">${q.items[k].th}</button>`).join("")}</div></div>`;
+        else if(q.k==="listen")h=` ${spB(q.say)}${opts(q,i)}`;
+        else if(q.k==="fill")h=`: ${q.p} ${spB(q.say)}<div style="opacity:.8">${q.hint}</div>${opts(q,i)}`;
+        else if(q.k==="dict")h=`<div style="margin:6px 0">${spB(q.say)}</div>${inp(q,i)}`;
+        else if(q.k==="tr")h=`<div style="margin:6px 0;font-size:1.1rem">${q.em} ${q.th}</div>${inp(q,i)}`;
+        else if(q.k==="build")h=`: ${q.hint} ${spB(q.say)}${chips(q,i)}`;
+        else if(q.k==="dlg")h=`: ${q.hint}${chips(q,i)}`;
+        else if(q.k==="speak")h=`<div style="margin:6px 0;font-size:1.1rem">${q.th}</div>${q.show?`<div>${q.say} ${spB(q.say)}</div>`:`<button class="btn btn-outline btn-sm" onclick="wbShow(${i})">👁 ${L("ดูคำตอบ","Ver modelo")}</button>`} <button class="btn btn-soft btn-sm" ${q.done!==null?"disabled":""} onclick="wbSelf(${i})">✓ ${L("พูดได้ถูกต้อง","Lo dije bien")}</button>`;
+        const fb=q.done===null?"":(q.done?" ✅":` ❌ ${q.ans?q.ans:(q.k==="build"||q.k==="dlg"?q.target.split(q.sep).join(q.sep==="|"?" / ":" "):"")}`);
+        return `<div class="card"><b>${i+1}. ${N[q.k]}</b>${h}<div>${fb}</div></div>`;}).join("");
+      const dn=WB.ex.filter(q=>q.done!==null).length,gd=WB.ex.filter(q=>q.done===true).length;
+      el.innerHTML=`<h2 class="page-title">✏️ ${L("แบบฝึกหัด","Cuaderno de ejercicios")}</h2>${unitPills("wbUnit",WB.u,true)}<div style="margin:8px 0"><button class="btn btn-coral btn-sm" onclick="wbNew(wbU)">🔄 ${L("ชุดใหม่","Nuevo set")}</button> <b>${gd}/${WB.ex.length}</b> · 📊 ${curGrade()} ${dn===WB.ex.length?`<div class="card">${tcMsg(gd/WB.ex.length)}</div>`:""}</div>${body}`;
+    }
+    
+    /* ===== PROFESOR: PUNTUACIÓN EN TIEMPO REAL ===== */
+    const SKM={match:"vocab",tr:"vocab",listen:"oral",dict:"oral",fill:"estr",build:"estr",dlg:"estr",speak:"hablar"};
+    function recordScore(sk,u,ok){state.scores=state.scores||[];state.scores.push({d:todayISO(),u:u,s:sk,ok:ok?1:0});if(state.scores.length>800)state.scores=state.scores.slice(-800);saveState();}
+    function trackNew(list,unit){list.forEach(q=>{if(q.done!==null&&!q.rec){q.rec=true;recordScore(SKM[q.k],unit,q.done===true);}});}
+    function pct(a){return a.length?Math.round(100*a.reduce((x,r)=>x+r.ok,0)/a.length):null;}
+    function curGrade(){const g=pct((state.scores||[]).slice(-40));return g===null?"—":(g/10).toFixed(1)+"/10";}
+    function tcMsg(p){return p===1?L("🎉 สมบูรณ์แบบ! ไปชุดใหม่หรือบทต่อไปได้เลย","🎉 ¡Perfecto! Pasa a otro set o a la siguiente unidad."):p>=0.75?L("👏 ดีมาก ทบทวนข้อที่ผิดแล้วลองชุดใหม่","👏 Muy bien. Repasa lo que fallaste y prueba otro set."):p>=0.5?L("🙂 กำลังไปได้ดี ลองทำชุดนี้ซ้ำและฟังเสียงช้า 🐢","🙂 Vas bien. Repite este tipo de set y escucha con 🐢."):L("💪 ไม่เป็นไร กลับไปอ่านหนังสือเรียนแล้วลองใหม่","💪 No pasa nada: vuelve al Libro del alumno, repasa y haz un set nuevo.");}
+    function renderTeacherTab(){
+      const el=document.getElementById("tab-teacher");if(!el)return;
+      const sc=state.scores||[],g=pct(sc.slice(-40));
+      const bar=p=>`<div style="background:#eee;border-radius:8px;height:12px;overflow:hidden"><div style="width:${p||0}%;height:12px;background:${p>=80?"#3cb878":p>=60?"#f0b429":"#e5675b"}"></div></div>`;
+      const SKN={vocab:L("คำศัพท์","Vocabulario"),oral:L("ฟังและเขียนตามเสียง","Comprensión oral y dictado"),estr:L("โครงสร้างประโยค","Estructuras y frases"),hablar:L("การพูด","Expresión oral")};
+      const ADV={vocab:L("ทบทวนแฟลชการ์ดและคำศัพท์ในหนังสือเรียน","Repasa las tarjetas y el vocabulario del Libro del alumno."),oral:L("ฟังเสียงช้า 🐢 หลายรอบ แล้วพูดตาม","Escucha varias veces con 🐢 y repite en voz alta."),estr:L("ฝึกโครงสร้างประโยคในบทเรียนรายวัน","Practica los moldes de frases del Estudio diario."),hablar:L("ฝึกพูดเสียงดังกับสามี","Practica en voz alta con tu marido.")};
+      const sk=Object.keys(SKN).map(k=>{const a=sc.filter(r=>r.s===k);return{k,n:a.length,p:pct(a)};});
+      const weak=sk.filter(x=>x.n>=5).sort((a,b)=>a.p-b.p)[0];
+      const l10=sc.slice(-10),p10=sc.slice(-20,-10),tr=l10.length>=5&&p10.length>=5?pct(l10)-pct(p10):null;
+      const days=[...new Set(sc.map(r=>r.d))],t=new Date();let streak=0,i=days.includes(todayISO())?0:1;
+      for(;;i++){const d=new Date(t);d.setDate(t.getDate()-i);const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");if(days.includes(k))streak++;else break;}
+      const un=[1,2,3,4,5,6].map(u=>{const a=sc.filter(r=>r.u===u),p=pct(a);return{u,n:a.length,p,st:a.length<6?L("ยังไม่เริ่ม/กำลังเรียน","En curso"):(p>=80&&a.length>=8?L("เชี่ยวชาญ ✅","Dominada ✅"):p>=60?L("เกือบแล้ว","Casi"):L("ต้องทบทวน","Refuerzo"))};});
+      const nxt=un.find(x=>!(x.p>=80&&x.n>=8));
+      const lvl=g===null?"":(g>=85?L("ยอดเยี่ยม","Excelente"):g>=70?L("ดี","Bien"):g>=50?L("ผ่านนิดหน่อย","Aprobado justo"):L("ต้องเสริม","Necesita refuerzo"));
+      const long=Object.values(state.srs||{}).filter(r=>r&&r.interval>=7).length;
+      el.innerHTML=`<h2 class="page-title">🧑‍🏫 ${L("ครูประเมินผล","Mi profesor")}</h2>
+      <div class="card"><h3>${L("คะแนนปัจจุบัน (40 ข้อล่าสุด)","Nota actual (últimas 40 respuestas)")}</h3><div style="font-size:2rem;font-weight:800">${curGrade()} <span style="font-size:1rem">${lvl}</span></div>
+      <p>${g===null?L("ทำแบบฝึกหัดชุดแรกเพื่อรับคะแนน","Haz tu primer set en Ejercicios y recibirás tu primera nota."):""}${tr!==null?(tr>0?"📈 "+L("กำลังดีขึ้น","Estás mejorando")+` (+${tr}%)`:tr<0?"📉 "+L("ลดลงเล็กน้อย พักแล้วทบทวน","Has bajado un poco: repasa antes de seguir")+` (${tr}%)`:"➡️ "+L("คงที่","Estable")):""}</p>
+      <p>🔥 ${L("เรียนต่อเนื่อง","Racha")}: <b>${streak}</b> ${L("วัน","día(s)")} · 📝 ${sc.length} ${L("ข้อที่ตอบแล้ว","respuestas")}${state.examScore!==null&&state.examScore!==undefined?` · 🎓 ${L("สอบ","Examen")}: ${state.examScore}`:""}</p>
+      ${weak&&weak.p<80?`<p>👩‍🏫 <b>${L("ครูแนะนำ","Mi consejo")}:</b> ${SKN[weak.k]} (${weak.p}%). ${ADV[weak.k]}</p>`:""}${nxt&&g!==null?`<p>➡️ ${L("บทที่ควรทำต่อ","Siguiente paso")}: ${L("บทที่","Unidad")} ${nxt.u}</p>`:""}</div>
+      <div class="card"><h3>${L("ทักษะ","Por habilidad")}</h3>${sk.map(x=>`<div style="margin:8px 0">${SKN[x.k]}: <b>${x.p===null?"—":x.p+"%"}</b> <small>(${x.n})</small>${bar(x.p)}</div>`).join("")}</div>
+      <div class="card"><h3>${L("แต่ละบท","Por unidad")}</h3>${un.map(x=>`<div style="margin:8px 0">${L("บทที่","Unidad")} ${x.u}: <b>${x.p===null?"—":x.p+"%"}</b> <small>(${x.n}) ${x.st}</small>${bar(x.p)}</div>`).join("")}</div>
+      <div class="card"><h3>🃏 ${L("ความจำระยะยาว","Memoria a largo plazo")}</h3><p>${long} ${L("การ์ดที่ทบทวนห่างตั้งแต่ 7 วันขึ้นไป","tarjetas con repaso a 7 días o más")}</p></div>`;
+    }
+    function confirmReset() {
+      localStorage.removeItem(STORE_KEY);
+      state = { lang: state.lang, studentName: DEFAULT_STUDENT_NAME, activeTab: "plan", currentDay: 1, dayBlocks: {}, srs: {}, postits: {}, examScore: null };
+      document.getElementById("reset-modal").classList.remove("open");
+      buildQueue();
+      renderAll();
+      showToast(L("รีเซ็ตความคืบหน้าเรียบร้อยแล้ว", "Progreso reiniciado."));
+    }
+
+    function renderAll() { renderBookTab(); renderWorkbookTab(); renderTeacherTab();
+      renderChrome();
+      updateTopDashboard();
+      renderPlanTab();
+      renderDailyTab();
+      renderFlashcardsTab();
+      renderExamTab();
+      renderRoutineTab();
+      document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
+      const activeEl = document.getElementById("tab-" + state.activeTab);
+      if (activeEl) activeEl.classList.add("active");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      document.documentElement.lang = state.lang;
+      buildQueue();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
